@@ -37,9 +37,12 @@
 
     <!-- Permissions -->
 
+    <!-- Speech recognition (Google speech service) needs network access on Android. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Microphone for voice entry; requested at runtime by the speech-recognition plugin. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
+    <!-- Android 11+ package visibility: speech recognizer service, and https links (WhatsApp reminders). -->
     <queries>
         <intent>
             <action android:name="android.speech.RecognitionService" />

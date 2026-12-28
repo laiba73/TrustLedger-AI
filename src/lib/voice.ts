@@ -27,6 +27,13 @@ type WebRecognition = {
 
 let nativeAvailable: boolean | null = null;
 
+// On Android the plugin emits all matches (partial and final) as "partialResults" and
+// emits "stopped" at end of speech. Wait briefly for the final match before confirming.
+const NATIVE_FINALIZE_DELAY_MS = 800;
+const NATIVE_POLL_INTERVAL_MS = 600;
+
+type ListenerHandle = { remove: () => Promise<void> };
+
 async function hasNative(): Promise<boolean> {
   if (!Capacitor.isNativePlatform()) return false;
   if (nativeAvailable !== null) return nativeAvailable;
@@ -65,36 +72,94 @@ async function startNative(langs: string[], cb: VoiceCallbacks): Promise<VoiceSe
   }
 
   let stopped = false;
-  const lang = langs[0] ?? 'en-US';
+  let finalized = false;
+  let latestText = '';
+  let finalTimer: ReturnType<typeof setTimeout> | null = null;
+  let pollTimer: ReturnType<typeof setInterval> | null = null;
+  let partialHandle: ListenerHandle | null = null;
+  let stateHandle: ListenerHandle | null = null;
+
+  const cleanup = () => {
+    if (finalTimer) {
+      clearTimeout(finalTimer);
+      finalTimer = null;
+    }
+    if (pollTimer) {
+      clearInterval(pollTimer);
+      pollTimer = null;
+    }
+    partialHandle?.remove().catch(() => {});
+    stateHandle?.remove().catch(() => {});
+    partialHandle = null;
+    stateHandle = null;
+  };
+
+  const scheduleFinish = () => {
+    if (finalTimer) clearTimeout(finalTimer);
+    finalTimer = setTimeout(finish, NATIVE_FINALIZE_DELAY_MS);
+  };
+
+  const finish = () => {
+    if (finalized) return;
+    finalized = true;
+    cleanup();
+    if (latestText) cb.onFinal(latestText);
+    else cb.onError('no-speech');
+  };
+
   try {
-    const startRes = await SpeechPlugin.start({
+    // Register listeners BEFORE start() so early partial results are not missed.
+    partialHandle = await SpeechPlugin.addListener('partialResults', (data: { matches: string[] }) => {
+      if (stopped || finalized) return;
+      const text = (data.matches && data.matches[0]) || '';
+      if (!text) return;
+      latestText = text;
+      cb.onPartial(text);
+    });
+    stateHandle = await SpeechPlugin.addListener('listeningState', (data: { status: 'started' | 'stopped' }) => {
+      if (stopped || finalized) return;
+      if (data.status === 'stopped') scheduleFinish();
+    });
+
+    const lang = langs[0] ?? 'en-US';
+    await SpeechPlugin.start({
       language: lang,
       maxResults: 2,
       prompt: '',
       partialResults: true,
       popup: false,
     });
-    // start() resolves when recognition finishes OR streams partials depending on plugin version;
-    // listen to global event listeners for matches.
-    const listener = await SpeechPlugin.addListener('partialResults', (data: { matches: string[] }) => {
-      if (stopped) return;
-      const text = (data.matches && data.matches[0]) || '';
-      if (text) cb.onPartial(text);
-    });
-    void startRes;
-    void listener; // keepalive reference; removed with session below
-    return {
-      stop: () => {
-        stopped = true;
-        SpeechPlugin.stop().catch(() => {});
-        SpeechPlugin.removeAllListeners();
-      },
-    };
+
+    // The plugin does not emit an error event while listening. When the recognizer
+    // fails (e.g. no match / timeout) it silently stops, so poll the listening flag.
+    pollTimer = setInterval(async () => {
+      if (stopped || finalized) return;
+      try {
+        const res = await SpeechPlugin.isListening();
+        if (!res.listening) scheduleFinish();
+      } catch {
+        /* transient bridge error; keep listening */
+      }
+    }, NATIVE_POLL_INTERVAL_MS);
   } catch (err) {
+    finalized = true;
+    cleanup();
     const msg = err instanceof Error ? err.message : String(err);
-    cb.onError('failed', msg);
+    if (/permission/i.test(msg)) cb.onError('denied');
+    else if (/no match|no speech|speech timeout|didn't understand/i.test(msg)) cb.onError('no-speech');
+    else cb.onError('failed', msg);
     return { stop: () => {} };
   }
+
+  return {
+    stop: () => {
+      if (stopped) return;
+      stopped = true;
+      SpeechPlugin.stop().catch(() => {});
+      // Confirm whatever was heard before the user pressed Stop.
+      finish();
+    },
+  };
 }
 
 async function startWeb(langs: string[], cb: VoiceCallbacks): Promise<VoiceSession> {
@@ -114,7 +179,16 @@ async function startWeb(langs: string[], cb: VoiceCallbacks): Promise<VoiceSessi
   rec.maxAlternatives = 1;
 
   let finalAccum = '';
+  let latestText = '';
   let endedNaturally = false;
+
+  const finish = () => {
+    if (endedNaturally) return;
+    endedNaturally = true;
+    const text = (finalAccum.trim() || latestText.trim());
+    if (text) cb.onFinal(text);
+    else cb.onError('no-speech');
+  };
 
   rec.onresult = (e) => {
     let interim = '';
@@ -124,7 +198,10 @@ async function startWeb(langs: string[], cb: VoiceCallbacks): Promise<VoiceSessi
       else interim += r[0].transcript;
     }
     const combined = (finalAccum + (interim ? ' ' + interim : '')).trim();
-    if (combined) cb.onPartial(combined);
+    if (combined) {
+      latestText = combined;
+      cb.onPartial(combined);
+    }
   };
 
   rec.onerror = (e) => {
@@ -133,12 +210,7 @@ async function startWeb(langs: string[], cb: VoiceCallbacks): Promise<VoiceSessi
     else cb.onError('failed', e.error);
   };
 
-  rec.onend = () => {
-    if (endedNaturally) return;
-    endedNaturally = true;
-    const text = finalAccum.trim();
-    if (text) cb.onFinal(text);
-  };
+  rec.onend = () => finish();
 
   try {
     rec.start();
@@ -154,14 +226,8 @@ async function startWeb(langs: string[], cb: VoiceCallbacks): Promise<VoiceSessi
       } catch {
         /* already stopped */
       }
-      // safety: if onend already fired, do nothing
-      setTimeout(() => {
-        if (!endedNaturally) {
-          endedNaturally = true;
-          const text = finalAccum.trim();
-          if (text) cb.onFinal(text);
-        }
-      }, 300);
+      // safety net if the engine never fires onend
+      setTimeout(finish, 300);
     },
   };
 }
@@ -176,17 +242,24 @@ export function parseVoiceText(text: string): { name: string; amount: number; ty
     return m ? parseFloat(m[1].replace(',', '')) : NaN;
   };
 
-  // Payment verbs (English / Roman Urdu / Urdu script)
-  const payRe = /(ad(a|e)igi|ada ki|paid|pay|payment|wasool|vasool|(?:پیسے|رقم)\s*(?:وصول|ادا))/i;
+  // Payment verbs (English / Roman Urdu / Urdu script). English keywords are
+  // word-bounded so e.g. "rupay" is not mistaken for "pay".
+  const payRe = /\b(?:ad(?:a|e)*igi|ada\s*ki\w*|paid|pay|payment|wasool|vasool)\b|(?:پیسے|رقم)\s*(?:وصول|ادا)/i;
   // Udhaar verbs
-  const udhaarRe = /(udhaar|udhar|credit|liya|diya|bought|khareeda|خریدا|اُدھار|ادھار)/i;
+  const udhaarRe = /\b(?:udhaar|udhar|credit|liya|diya|bought|khareeda)\b|خریدا|اُدھار|ادھار/i;
 
   const amount = numMatch(t);
   if (!amount || amount <= 0) return null;
 
-  // name: words before the number, minus known verb words
+  // name: words before the number, minus known verb words (English + Urdu script)
   const stop = new RegExp(`\\b(of|ka|ki|ko|rupees|rs|for|paid|pay|udhaar|udhar|credit|liya|diya|bought|ne|se)\\b`, 'gi');
-  const beforeNum = t.split(/\d/)[0].replace(stop, ' ').replace(/[^A-Za-z\u0600-\u06FF ]/g, ' ').trim();
+  const urduStop = /(^|\s)(?:کو|کے|کی|کا|نے|سے|روپے)(?=\s|$)/g;
+  const beforeNum = t
+    .split(/\d/)[0]
+    .replace(stop, ' ')
+    .replace(/[^A-Za-z\u0600-\u06FF ]/g, ' ')
+    .replace(urduStop, ' ')
+    .trim();
   const name = beforeNum.split(/\s+/).filter(Boolean).slice(-3).join(' ');
 
   let type: 'udhaar' | 'payment' | null = null;

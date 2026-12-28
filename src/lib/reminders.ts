@@ -20,7 +20,7 @@ export function buildReminder(opts: {
 }): string {
   const { tone, shopName, customerName, balance, days } = opts;
   const first = customerName.split(' ')[0] || customerName;
-  const amt = `Rs ${Math.round(balance).toLocaleString('en-PK')}`;
+  const amt = Math.round(balance).toLocaleString('en-PK');
 
   if (tone === 'friendly') {
     return `Assalam-o-Alaikum ${first}! Hope you are doing well. This is a gentle reminder from ${shopName} that Rs ${amt} is pending on your udhaar account. Pay whenever it is convenient. Thank you for your trust!`;
@@ -28,7 +28,7 @@ export function buildReminder(opts: {
   if (tone === 'firm') {
     return `Assalam-o-Alaikum ${first}. This is a firm reminder from ${shopName}: Rs ${amt} has been outstanding for ${days} days. Kindly clear this balance within the next 3 days so your credit stays active. Contact us if there is a problem.`;
   }
-  return `Dear ${customerName}, this is a formal notice from ${shopName}. Your outstanding balance of ${amt} (pending for ${days} days) requires settlement. Please clear the amount at your earliest convenience to avoid interruption of credit facilities. Regards, ${shopName}.`;
+  return `Dear ${customerName}, this is a formal notice from ${shopName}. Your outstanding balance of Rs ${amt} (pending for ${days} days) requires settlement. Please clear the amount at your earliest convenience to avoid interruption of credit facilities. Regards, ${shopName}.`;
 }
 
 // 03XXXXXXXXX -> 923XXXXXXXXX ; passes through numbers already in intl form

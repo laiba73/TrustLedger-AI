@@ -20,7 +20,6 @@ export function computeRisk(customer: Customer, entries: Entry[]): RiskResult {
     return { level: 'green', reason: 'settled', days: 0, percentOfLimit: null, balance };
   }
 
-  const dates = mine.map((e) => new Date(e.date + 'T00:00:00').getTime());
   const today = new Date();
   const todayTs = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
 

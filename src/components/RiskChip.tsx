@@ -18,5 +18,3 @@ export function RiskChip({ level, t }: { level: RiskLevel; t: T }) {
     </span>
   );
 }
-
-export default STYLES;

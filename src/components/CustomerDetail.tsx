@@ -1,4 +1,4 @@
-import { ArrowDownLeft, ArrowUpRight, Pencil, Plus, MessageCircle } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, Trash2, Plus, MessageCircle } from 'lucide-react';
 import type { T } from '@/lib/i18n';
 import { fmtMoney } from '@/lib/i18n';
 import type { CustomerComputed } from '@/lib/risk';
@@ -96,7 +96,7 @@ export default function CustomerDetail({ t, data, onAddEntry, onEditEntry, onDel
                     aria-label={t('delete')}
                     className="w-12 h-12 flex items-center justify-center rounded-lg text-red-500 hover:bg-red-50"
                   >
-                    <Pencil className="w-4 h-4" />
+                    <Trash2 className="w-4 h-4" />
                   </button>
                 </li>
               );

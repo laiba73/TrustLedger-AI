@@ -28,7 +28,6 @@ export default function ReminderModal({ open, onClose, t, name, phone, balance, 
     setTone(tones[0].key);
   }
 
-  const msg = buildReminder({ tone, shopName: shopName.trim() || 'hamara dukán', customerName: name, balance, days });
   const [edited, setEdited] = useState<string | null>(null);
   const [seedMsg, setSeedMsg] = useState('');
   const computed = buildReminder({ tone, shopName: shopName.trim() || 'hamara dukán', customerName: name, balance, days });

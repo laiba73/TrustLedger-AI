@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1160" viewBox="0 0 1200 1160" role="img" aria-labelledby="flow-title flow-desc" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="flow-title">TrustLedger AI user flow</title>
+  <desc id="flow-desc">Flow diagram: open the app, add a customer, record an entry by voice or manual form, confirm the draft, save it so the balance and rule-based risk status are recomputed, optionally send a WhatsApp reminder, then use the plan-gated reports and exports (CSV, PDF, JSON backup) before returning to the dashboard.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="1160" fill="#f8fafc"/>
+
+  <text x="40" y="44" font-size="26" font-weight="700" fill="#064e3b">TrustLedger AI — User flow</text>
+  <text x="40" y="68" font-size="13" fill="#475569">One loop: customer → voice or manual entry → confirm → risk colour → reminder → Free / Pro / Business gate → export</text>
+
+  <!-- Start -->
+  <rect x="470" y="88" width="260" height="42" rx="21" fill="#065f46"/>
+  <text x="600" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Open TrustLedger AI</text>
+  <line x1="600" y1="130" x2="600" y2="152" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 1: Add customer -->
+  <rect x="390" y="156" width="420" height="64" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="600" y="181" text-anchor="middle" font-size="13.5" font-weight="700" fill="#064e3b">1 · Add a customer (or Load sample data)</text>
+  <text x="600" y="201" text-anchor="middle" font-size="11.5" fill="#334155">name · phone · credit limit (optional — 0 means no limit)</text>
+  <line x1="600" y1="220" x2="600" y2="242" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 2: choose path -->
+  <rect x="420" y="246" width="360" height="44" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+  <text x="600" y="273" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">2 · Record an entry — choose a path</text>
+
+  <path d="M600,290 V308 H295 V330" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M600,290 V308 H930 V330" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Voice path -->
+  <rect x="70" y="334" width="450" height="56" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="1.8"/>
+  <text x="295" y="357" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7c2d12">Voice entry — tap the mic and speak</text>
+  <text x="295" y="376" text-anchor="middle" font-size="11.5" fill="#334155">recognition language = ur-PK if UI is Urdu, otherwise en-US</text>
+  <line x1="295" y1="390" x2="295" y2="408" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="70" y="412" width="450" height="54" rx="12" fill="#ffffff" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="295" y="434" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7c2d12">Speech → text</text>
+  <text x="295" y="453" text-anchor="middle" font-size="11.5" fill="#334155">Web Speech API (browser) · speech-recognition plugin (Android)</text>
+  <line x1="295" y1="466" x2="295" y2="484" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="70" y="488" width="450" height="54" rx="12" fill="#ffffff" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="295" y="510" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7c2d12">parseVoiceText → editable draft</text>
+  <text x="295" y="529" text-anchor="middle" font-size="11.5" fill="#334155">name · amount · type (udhaar unless a payment keyword is heard)</text>
+
+  <!-- Manual path -->
+  <rect x="720" y="334" width="420" height="56" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="930" y="357" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">Manual entry — Add Entry form</text>
+  <text x="930" y="376" text-anchor="middle" font-size="11.5" fill="#334155">pick customer · udhaar / payment · amount · date · note</text>
+  <line x1="930" y1="390" x2="930" y2="408" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="720" y="412" width="420" height="54" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="930" y="434" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">Form validates the input</text>
+  <text x="930" y="453" text-anchor="middle" font-size="11.5" fill="#334155">amount &gt; 0 · date defaults to today · note optional</text>
+  <line x1="930" y1="466" x2="930" y2="484" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="720" y="488" width="420" height="54" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="930" y="510" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">Draft ready</text>
+  <text x="930" y="529" text-anchor="middle" font-size="11.5" fill="#334155">customer, type, amount, date, note</text>
+
+  <!-- Converge to confirm -->
+  <path d="M295,542 V566 H600" fill="none" stroke="#475569" stroke-width="2"/>
+  <path d="M930,542 V566 H600" fill="none" stroke="#475569" stroke-width="2"/>
+  <line x1="600" y1="566" x2="600" y2="587" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 3: confirm -->
+  <rect x="330" y="590" width="540" height="62" rx="12" fill="#f0fdf4" stroke="#10b981" stroke-width="1.8"/>
+  <text x="600" y="613" text-anchor="middle" font-size="13.5" font-weight="700" fill="#064e3b">3 · Confirm / edit entry</text>
+  <text x="600" y="631" text-anchor="middle" font-size="11.5" fill="#334155">match customer by exact name (case-insensitive) or create a new customer</text>
+  <text x="600" y="647" text-anchor="middle" font-size="11.5" fill="#334155">voice draft: change name, type, amount or note — nothing is saved until Save</text>
+  <line x1="600" y1="652" x2="600" y2="673" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 4: save -->
+  <rect x="350" y="676" width="500" height="50" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="600" y="697" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">4 · Save entry → balance recalculated</text>
+  <text x="600" y="714" text-anchor="middle" font-size="11.5" fill="#334155">balance = Σ udhaar − Σ payment (kept in localStorage)</text>
+  <line x1="600" y1="726" x2="600" y2="747" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 5: risk -->
+  <rect x="250" y="750" width="700" height="82" rx="12" fill="#fef2f2" stroke="#f87171" stroke-width="1.8"/>
+  <text x="600" y="774" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">5 · Rule-based risk status recomputed (colour + reason)</text>
+  <text x="600" y="794" text-anchor="middle" font-size="11.5" fill="#7f1d1d">red: &gt;30 days since last payment/earliest udhaar, or balance &gt; credit limit</text>
+  <text x="600" y="812" text-anchor="middle" font-size="11.5" fill="#7f1d1d">yellow: &gt;14 days, or balance ≥ 80% of limit · green: otherwise · settled (green) when balance ≤ 0</text>
+
+  <!-- Branch to reminder / export -->
+  <path d="M440,832 V862 H305 V878" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M760,832 V862 H890 V878" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 6a: reminder -->
+  <rect x="70" y="880" width="470" height="72" rx="12" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="1.8"/>
+  <text x="305" y="903" text-anchor="middle" font-size="13.5" font-weight="700" fill="#134e4a">6a · Reminder (optional) — Send Reminder</text>
+  <text x="305" y="921" text-anchor="middle" font-size="11.5" fill="#334155">tone order by risk: red → firm, yellow → formal, green → friendly</text>
+  <text x="305" y="938" text-anchor="middle" font-size="11.5" fill="#334155">message editable → wa.me/&lt;92…&gt;?text=… opens WhatsApp or browser</text>
+  <line x1="305" y1="952" x2="305" y2="971" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="70" y="974" width="470" height="44" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="305" y="1000" text-anchor="middle" font-size="12.5" font-weight="600" fill="#065f46">Plan: reminders are in Free · custom shop name needs Business</text>
+
+  <!-- 6b: export / plan gate -->
+  <rect x="650" y="880" width="480" height="48" rx="12" fill="#fefce8" stroke="#facc15" stroke-width="1.8"/>
+  <text x="890" y="909" text-anchor="middle" font-size="13.5" font-weight="700" fill="#713f12">6b · Reports — export / backup (plan-gated)</text>
+
+  <path d="M890,928 V942 H757.5 V956" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M890,928 V942 H1022.5 V956" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Free -->
+  <rect x="650" y="958" width="215" height="104" rx="10" fill="#fff1f2" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="757.5" y="980" text-anchor="middle" font-size="13.5" font-weight="700" fill="#881337">Free plan</text>
+  <text x="757.5" y="998" text-anchor="middle" font-size="10.5" fill="#334155">Exports &amp; backup locked</text>
+  <text x="757.5" y="1015" text-anchor="middle" font-size="10.5" fill="#334155">→ Upgrade modal opens</text>
+  <text x="757.5" y="1032" text-anchor="middle" font-size="10.5" fill="#334155">Simulate Upgrade only —</text>
+  <text x="757.5" y="1049" text-anchor="middle" font-size="10.5" fill="#334155">no real payment is taken</text>
+
+  <!-- Upgrade arrow -->
+  <line x1="866" y1="1008" x2="913" y2="1008" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="890" y="997" text-anchor="middle" font-size="10" fill="#475569">Simulate</text>
+  <text x="890" y="1023" text-anchor="middle" font-size="10" fill="#475569">upgrade</text>
+
+  <!-- Pro / Business -->
+  <rect x="915" y="958" width="215" height="104" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
+  <text x="1022.5" y="980" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">Pro / Business (demo)</text>
+  <text x="1022.5" y="998" text-anchor="middle" font-size="10.5" fill="#334155">CSV download · PDF save/print</text>
+  <text x="1022.5" y="1015" text-anchor="middle" font-size="10.5" fill="#334155">Android: save → Share sheet</text>
+  <text x="1022.5" y="1032" text-anchor="middle" font-size="10.5" fill="#334155">Business adds: shop name,</text>
+  <text x="1022.5" y="1049" text-anchor="middle" font-size="10.5" fill="#334155">JSON backup, priority list</text>
+
+  <!-- Merge to done -->
+  <path d="M305,1018 V1080" fill="none" stroke="#475569" stroke-width="2"/>
+  <path d="M757.5,1062 V1080" fill="none" stroke="#475569" stroke-width="2"/>
+  <path d="M1022.5,1062 V1080" fill="none" stroke="#475569" stroke-width="2"/>
+  <line x1="305" y1="1080" x2="1022.5" y2="1080" stroke="#475569" stroke-width="2"/>
+  <line x1="600" y1="1080" x2="600" y2="1097" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Done -->
+  <rect x="350" y="1100" width="500" height="42" rx="21" fill="#065f46"/>
+  <text x="600" y="1126" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Done — dashboard updates · repeat for the next entry or customer</text>
+</svg>

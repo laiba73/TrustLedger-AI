@@ -88,6 +88,7 @@ const D: Dict = {
   multiShops: { en: 'Multiple shops', ur: 'متعدد دکانیں' },
   csvReady: { en: 'CSV downloaded', ur: 'سی ایس وی ڈاؤن لوڈ ہو گئی' },
   backupReady: { en: 'Backup downloaded', ur: 'بیک اپ ڈاؤن لوڈ ہو گیا' },
+  exportFailed: { en: 'Export failed', ur: 'ایکسپورٹ ناکام رہی' },
   jsonBackup: { en: 'Download JSON backup', ur: 'جے سون بیک اپ ڈاؤن لوڈ کریں' },
   shopName: { en: 'Shop name on statements & reminders', ur: 'بیان اور یاد دہانی میں دکان کا نام' },
   shopNamePlaceholder: { en: 'Your shop name', ur: 'آپ کی دکان کا نام' },

@@ -11,7 +11,6 @@ import { waLink, buildReminder } from '@/lib/reminders';
 interface ReportsProps {
   t: T;
   all: CustomerComputed[];
-  plan: Plan;
   isPro: boolean;
   isBusiness: boolean;
   shopName: string;
@@ -23,7 +22,7 @@ interface ReportsProps {
 }
 
 export default function Reports({
-  t, all, plan, isPro, isBusiness, shopName, setShopName,
+  t, all, isPro, isBusiness, shopName, setShopName,
   onExportCsv, onExportPdf, onBackupJson, onOpenUpgrade,
 }: ReportsProps) {
   const [shopDraft, setShopDraft] = useState<string | null>(null);

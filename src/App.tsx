@@ -10,18 +10,20 @@ import EntryForm from '@/components/EntryForm';
 import ReminderModal from '@/components/ReminderModal';
 import UpgradeModal from '@/components/UpgradeModal';
 import ConfirmModal from '@/components/ConfirmModal';
-import { useCustomers, useEntries, usePlan, useLang, makeSampleData } from '@/lib/useStore';
+import { useCustomers, useEntries, usePlan, useShopName, useLang, makeSampleData } from '@/lib/useStore';
 import { computeAll } from '@/lib/risk';
 import { makeT, isRTL } from '@/lib/i18n';
-import { downloadCsv, exportPdf } from '@/lib/exports';
-import type { Customer, Entry, VoiceDraft, EntryType } from '@/lib/types';
+import { downloadCsv, downloadJsonBackup, exportPdf } from '@/lib/exports';
+import type { Customer, Entry, VoiceDraft, EntryType, Plan } from '@/lib/types';
 
 type Tab = 'home' | 'customers' | 'reports';
+type UpgradeReason = 'general' | 'export';
 
 export default function App() {
   const { customers, addCustomer, updateCustomer, deleteCustomer, persistError } = useCustomers();
-  const { entries, addEntry, updateEntry, deleteEntry, addMany, removeForCustomer, clearAll } = useEntries();
-  const { isPro, upgradeDemo } = usePlan();
+  const { entries, addEntry, updateEntry, deleteEntry, addMany, removeForCustomer } = useEntries();
+  const { plan, isPro, isBusiness, upgradeDemo } = usePlan();
+  const { shopName, setShopName } = useShopName();
   const { lang, toggle } = useLang();
 
   const [tab, setTab] = useState<Tab>('home');
@@ -34,10 +36,20 @@ export default function App() {
   const [editingEntry, setEditingEntry] = useState<Entry | null>(null);
   const [reminderCustomerId, setReminderCustomerId] = useState<string | null>(null);
   const [upgradeOpen, setUpgradeOpen] = useState(false);
-  const [upgradeReason, setUpgradeReason] = useState<'general' | 'export'>('general');
+  const [upgradeReason, setUpgradeReason] = useState<UpgradeReason>('general');
+  const [upgradePlan, setUpgradePlan] = useState<Plan>('pro');
   const [confirmCustomerDelete, setConfirmCustomerDelete] = useState<string | null>(null);
   const [confirmEntryDelete, setConfirmEntryDelete] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+
+  const openUpgrade = (reason: UpgradeReason, lockedPlan: Plan = 'pro') => {
+    setUpgradeReason(reason);
+    setUpgradePlan(lockedPlan);
+    setUpgradeOpen(true);
+  };
+
+  // Shop name is a Business-plan feature; ignore any stored value on lower plans.
+  const activeShopName = isBusiness ? shopName : '';
 
   const t = useMemo(() => makeT(lang), [lang]);
   const rtl = isRTL(lang);
@@ -64,25 +76,40 @@ export default function App() {
 
   const handleExportCsv = async () => {
     if (!isPro) {
-      setUpgradeReason('export');
-      setUpgradeOpen(true);
+      openUpgrade('export', 'pro');
       return;
     }
     try {
       await downloadCsv(all);
       setToast(t('csvReady'));
     } catch {
-      setToast('Export failed');
+      setToast(t('exportFailed'));
     }
   };
 
-  const handleExportPdf = () => {
+  const handleExportPdf = async () => {
     if (!isPro) {
-      setUpgradeReason('export');
-      setUpgradeOpen(true);
+      openUpgrade('export', 'pro');
       return;
     }
-    exportPdf(all);
+    try {
+      await exportPdf(all, activeShopName);
+    } catch {
+      setToast(t('exportFailed'));
+    }
+  };
+
+  const handleBackupJson = async () => {
+    if (!isBusiness) {
+      openUpgrade('export', 'business');
+      return;
+    }
+    try {
+      await downloadJsonBackup(customers, entries, activeShopName);
+      setToast(t('backupReady'));
+    } catch {
+      setToast(t('exportFailed'));
+    }
   };
 
   const handleLoadSample = () => {
@@ -146,13 +173,12 @@ export default function App() {
               {t('langToggle')}
             </button>
             {isPro ? (
-              <span className="px-3 py-1 rounded-full bg-amber-400 text-emerald-950 text-xs font-extrabold tracking-wide">{t('proActive')}</span>
+              <span className="px-3 py-1 rounded-full bg-amber-400 text-emerald-950 text-xs font-extrabold tracking-wide">
+                {isBusiness ? t('businessActive') : t('proActive')}
+              </span>
             ) : (
               <button
-                onClick={() => {
-                  setUpgradeReason('general');
-                  setUpgradeOpen(true);
-                }}
+                onClick={() => openUpgrade('general')}
                 className="min-h-[48px] px-3 rounded-xl text-xs font-bold bg-amber-400 text-emerald-950 flex items-center gap-1"
               >
                 <Sparkles className="w-4 h-4" />
@@ -221,7 +247,20 @@ export default function App() {
             onLoadSample={handleLoadSample}
           />
         ) : (
-          <Reports t={t} all={all} isPro={isPro} onExportCsv={handleExportCsv} onExportPdf={handleExportPdf} />
+          <Reports
+            t={t}
+            all={all}
+            isPro={isPro}
+            isBusiness={isBusiness}
+            shopName={shopName}
+            setShopName={setShopName}
+            onExportCsv={handleExportCsv}
+            onExportPdf={handleExportPdf}
+            onBackupJson={handleBackupJson}
+            onOpenUpgrade={(open, lockedPlan) => {
+              if (open) openUpgrade('export', lockedPlan);
+            }}
+          />
         )}
       </main>
 
@@ -265,24 +304,28 @@ export default function App() {
         customerNames={customers.map((c) => ({ id: c.id, name: c.name }))}
         onSave={saveVoiceDraft}
       />
-      <CustomerForm
-        open={customerFormOpen}
-        onClose={() => setCustomerFormOpen(false)}
-        t={t}
-        editing={editingCustomer}
-        onSave={(name, phone, limit) => {
-          if (editingCustomer) updateCustomer(editingCustomer.id, name, phone, limit);
-          else addCustomer(name, phone, limit);
-        }}
-      />
-      <EntryForm
-        open={entryFormOpen}
-        onClose={() => setEntryFormOpen(false)}
-        t={t}
-        customerId={entryTargetCustomer ?? ''}
-        editing={editingEntry}
-        onSave={handleSaveEntry}
-      />
+      {customerFormOpen && (
+        <CustomerForm
+          open
+          onClose={() => setCustomerFormOpen(false)}
+          t={t}
+          editing={editingCustomer}
+          onSave={(name, phone, limit) => {
+            if (editingCustomer) updateCustomer(editingCustomer.id, name, phone, limit);
+            else addCustomer(name, phone, limit);
+          }}
+        />
+      )}
+      {entryFormOpen && (
+        <EntryForm
+          open
+          onClose={() => setEntryFormOpen(false)}
+          t={t}
+          customerId={entryTargetCustomer ?? ''}
+          editing={editingEntry}
+          onSave={handleSaveEntry}
+        />
+      )}
       {reminderCustomerId && (() => {
         const c = all.find((x) => x.customer.id === reminderCustomerId);
         if (!c) return null;
@@ -296,6 +339,7 @@ export default function App() {
             balance={c.risk.balance}
             days={c.risk.days}
             risk={c.risk.level}
+            shopName={activeShopName}
           />
         );
       })()}
@@ -303,7 +347,8 @@ export default function App() {
         open={upgradeOpen}
         onClose={() => setUpgradeOpen(false)}
         t={t}
-        isPro={isPro}
+        plan={plan}
+        lockedPlan={upgradePlan}
         onSimulate={upgradeDemo}
         reason={upgradeReason}
       />

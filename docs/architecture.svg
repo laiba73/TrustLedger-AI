@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" role="img" aria-labelledby="arch-title arch-desc" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="arch-title">TrustLedger AI architecture</title>
+  <desc id="arch-desc">Layered diagram: React UI components call state hooks backed by localStorage, pure TypeScript domain logic (risk rules, voice parser, reminders, exports), platform adapters for web and Capacitor Android, and the Android shell built into a debug APK by GitHub Actions.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="860" fill="#f8fafc"/>
+
+  <text x="40" y="46" font-size="26" font-weight="700" fill="#064e3b">TrustLedger AI — Architecture</text>
+  <text x="40" y="70" font-size="13" fill="#475569">React + Vite web app wrapped in Capacitor 9 for Android · all ledger data stays on the device (no backend)</text>
+
+  <!-- Layer 1: Presentation -->
+  <rect x="28" y="92" width="1144" height="152" rx="14" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="48" y="118" font-size="12" font-weight="700" fill="#047857" letter-spacing="1">PRESENTATION — REACT COMPONENTS</text>
+
+  <g>
+    <rect x="48" y="132" width="208" height="96" rx="10" fill="#ffffff" stroke="#34d399" stroke-width="1.5"/>
+    <text x="152" y="157" text-anchor="middle" font-size="14.5" font-weight="700" fill="#064e3b">Home</text>
+    <text x="152" y="179" text-anchor="middle" font-size="11.5" fill="#334155">Outstanding total</text>
+    <text x="152" y="197" text-anchor="middle" font-size="11.5" fill="#334155">Recovery rating</text>
+    <text x="152" y="215" text-anchor="middle" font-size="11.5" fill="#334155">Top reminders · export</text>
+  </g>
+  <g>
+    <rect x="269" y="132" width="208" height="96" rx="10" fill="#ffffff" stroke="#34d399" stroke-width="1.5"/>
+    <text x="373" y="157" text-anchor="middle" font-size="14.5" font-weight="700" fill="#064e3b">Customers</text>
+    <text x="373" y="179" text-anchor="middle" font-size="11.5" fill="#334155">List · search · detail</text>
+    <text x="373" y="197" text-anchor="middle" font-size="11.5" fill="#334155">Add / edit / delete</text>
+    <text x="373" y="215" text-anchor="middle" font-size="11.5" fill="#334155">Entry shortcuts</text>
+  </g>
+  <g>
+    <rect x="490" y="132" width="208" height="96" rx="10" fill="#ffffff" stroke="#34d399" stroke-width="1.5"/>
+    <text x="594" y="157" text-anchor="middle" font-size="14.5" font-weight="700" fill="#064e3b">Voice entry modal</text>
+    <text x="594" y="179" text-anchor="middle" font-size="11.5" fill="#334155">Tap mic → live transcript</text>
+    <text x="594" y="197" text-anchor="middle" font-size="11.5" fill="#334155">Parse → editable draft</text>
+    <text x="594" y="215" text-anchor="middle" font-size="11.5" fill="#334155">Saved only on Confirm</text>
+  </g>
+  <g>
+    <rect x="711" y="132" width="208" height="96" rx="10" fill="#ffffff" stroke="#34d399" stroke-width="1.5"/>
+    <text x="815" y="157" text-anchor="middle" font-size="14.5" font-weight="700" fill="#064e3b">Reports &amp; exports</text>
+    <text x="815" y="179" text-anchor="middle" font-size="11.5" fill="#334155">Outstanding · overdue</text>
+    <text x="815" y="197" text-anchor="middle" font-size="11.5" fill="#334155">CSV · PDF · JSON backup</text>
+    <text x="815" y="215" text-anchor="middle" font-size="11.5" fill="#334155">Plan gates (Free / Pro / Biz)</text>
+  </g>
+  <g>
+    <rect x="932" y="132" width="208" height="96" rx="10" fill="#ffffff" stroke="#34d399" stroke-width="1.5"/>
+    <text x="1036" y="157" text-anchor="middle" font-size="14.5" font-weight="700" fill="#064e3b">Modals</text>
+    <text x="1036" y="179" text-anchor="middle" font-size="11.5" fill="#334155">Reminder: tone + message</text>
+    <text x="1036" y="197" text-anchor="middle" font-size="11.5" fill="#334155">Upgrade (simulated)</text>
+    <text x="1036" y="215" text-anchor="middle" font-size="11.5" fill="#334155">Confirm deletes</text>
+  </g>
+
+  <line x1="600" y1="244" x2="600" y2="262" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2: State -->
+  <rect x="28" y="264" width="1144" height="118" rx="14" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="48" y="290" font-size="12" font-weight="700" fill="#1d4ed8" letter-spacing="1">STATE &amp; PERSISTENCE — useStore HOOKS</text>
+
+  <rect x="48" y="304" width="460" height="62" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="278" y="328" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">React hooks (useStore.ts)</text>
+  <text x="278" y="348" text-anchor="middle" font-size="11.5" fill="#334155">useCustomers · useEntries · usePlan · useShopName · useLang</text>
+
+  <line x1="510" y1="335" x2="570" y2="335" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="572" y="304" width="568" height="62" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="856" y="326" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">localStorage on the device</text>
+  <text x="856" y="345" text-anchor="middle" font-size="11.5" fill="#334155">keys: trustledger.customers / entries / plan / shopName / lang</text>
+  <text x="856" y="360" text-anchor="middle" font-size="11.5" fill="#64748b">migrates legacy creditledger.* and trustledger-ai.* keys on load</text>
+
+  <line x1="600" y1="382" x2="600" y2="410" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: Domain logic -->
+  <rect x="28" y="412" width="1144" height="146" rx="14" fill="#fefce8" stroke="#fde68a" stroke-width="1.5"/>
+  <text x="48" y="438" font-size="12" font-weight="700" fill="#a16207" letter-spacing="1">DOMAIN LOGIC — PURE TYPESCRIPT, COVERED BY UNIT TESTS</text>
+
+  <g>
+    <rect x="48" y="452" width="262" height="88" rx="10" fill="#ffffff" stroke="#facc15" stroke-width="1.5"/>
+    <text x="179" y="476" text-anchor="middle" font-size="14.5" font-weight="700" fill="#713f12">risk.ts (rule-based)</text>
+    <text x="179" y="496" text-anchor="middle" font-size="11.5" fill="#334155">balance = Σ udhaar − Σ payment</text>
+    <text x="179" y="514" text-anchor="middle" font-size="11.5" fill="#334155">day anchor + limit checks in order</text>
+    <text x="179" y="531" text-anchor="middle" font-size="11.5" fill="#b45309">No trained ML model / LLM</text>
+  </g>
+  <g>
+    <rect x="326" y="452" width="262" height="88" rx="10" fill="#ffffff" stroke="#facc15" stroke-width="1.5"/>
+    <text x="457" y="476" text-anchor="middle" font-size="14.5" font-weight="700" fill="#713f12">voice.ts</text>
+    <text x="457" y="496" text-anchor="middle" font-size="11.5" fill="#334155">Web Speech API / native plugin</text>
+    <text x="457" y="514" text-anchor="middle" font-size="11.5" fill="#334155">parseVoiceText: name, amount, type</text>
+    <text x="457" y="531" text-anchor="middle" font-size="11.5" fill="#334155">English · Roman Urdu · Urdu</text>
+  </g>
+  <g>
+    <rect x="604" y="452" width="262" height="88" rx="10" fill="#ffffff" stroke="#facc15" stroke-width="1.5"/>
+    <text x="735" y="476" text-anchor="middle" font-size="14.5" font-weight="700" fill="#713f12">reminders.ts</text>
+    <text x="735" y="496" text-anchor="middle" font-size="11.5" fill="#334155">tone order from risk level</text>
+    <text x="735" y="514" text-anchor="middle" font-size="11.5" fill="#334155">Friendly / Firm / Formal text</text>
+    <text x="735" y="531" text-anchor="middle" font-size="11.5" fill="#334155">PK phone normalise → wa.me</text>
+  </g>
+  <g>
+    <rect x="882" y="452" width="262" height="88" rx="10" fill="#ffffff" stroke="#facc15" stroke-width="1.5"/>
+    <text x="1013" y="476" text-anchor="middle" font-size="14.5" font-weight="700" fill="#713f12">exports.ts</text>
+    <text x="1013" y="496" text-anchor="middle" font-size="11.5" fill="#334155">CSV with UTF-8 BOM</text>
+    <text x="1013" y="514" text-anchor="middle" font-size="11.5" fill="#334155">PDF statement (jsPDF + AutoTable)</text>
+    <text x="1013" y="531" text-anchor="middle" font-size="11.5" fill="#334155">JSON backup export</text>
+  </g>
+
+  <line x1="600" y1="558" x2="600" y2="584" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 4: Platform adapters -->
+  <rect x="28" y="586" width="1144" height="140" rx="14" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"/>
+  <text x="48" y="612" font-size="12" font-weight="700" fill="#c2410c" letter-spacing="1">PLATFORM ADAPTERS — SAME WEB CODE, TWO RUNTIMES</text>
+
+  <rect x="48" y="626" width="540" height="82" rx="10" fill="#ffffff" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="318" y="650" text-anchor="middle" font-size="14.5" font-weight="700" fill="#7c2d12">Web browser</text>
+  <text x="318" y="670" text-anchor="middle" font-size="11.5" fill="#334155">Web Speech API (Chromium-based browsers)</text>
+  <text x="318" y="688" text-anchor="middle" font-size="11.5" fill="#334155">Blob download for CSV / JSON · print iframe for PDF</text>
+
+  <rect x="612" y="626" width="540" height="82" rx="10" fill="#ffffff" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="882" y="650" text-anchor="middle" font-size="14.5" font-weight="700" fill="#7c2d12">Capacitor Android 9.2.1 WebView</text>
+  <text x="882" y="670" text-anchor="middle" font-size="11.5" fill="#334155">@capacitor-community/speech-recognition 9.0.0 (needs internet)</text>
+  <text x="882" y="688" text-anchor="middle" font-size="11.5" fill="#334155">@capacitor/filesystem Cache + @capacitor/share sheet</text>
+
+  <line x1="600" y1="726" x2="600" y2="754" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 5: Android shell + CI -->
+  <rect x="28" y="756" width="690" height="62" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="373" y="781" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">Android shell — com.trustledger.app</text>
+  <text x="373" y="799" text-anchor="middle" font-size="11.5" fill="#334155">MainActivity · minSdk 26 · SDK 37 · RECORD_AUDIO + INTERNET · FileProvider (share)</text>
+
+  <rect x="736" y="756" width="436" height="62" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="954" y="781" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6">GitHub Actions — build-apk.yml</text>
+  <text x="954" y="799" text-anchor="middle" font-size="11.5" fill="#334155">Node 24 · JDK 21 · Gradle 9.8.2 → app-debug.apk artifact</text>
+
+  <text x="600" y="842" text-anchor="middle" font-size="11.5" fill="#64748b">"AI" in the name = voice entry + rule-based risk flags. No trained model, no backend, no analytics; pure logic is covered by unit tests.</text>
+</svg>
