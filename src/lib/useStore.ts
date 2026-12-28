@@ -6,6 +6,7 @@ const K_CUSTOMERS = 'customers';
 const K_ENTRIES = 'entries';
 const K_PLAN = 'plan';
 const K_LANG = 'lang';
+const K_SHOP_NAME = 'shopName';
 
 export function useCustomers() {
   const [customers, setCustomers] = useState<Customer[]>(() => load<Customer[]>(K_CUSTOMERS, []));
@@ -63,13 +64,22 @@ export function useEntries() {
 }
 
 export function usePlan() {
+  // Old saves store 'pro' for the paid tier; treat it as the Pro plan.
   const [plan, setPlan] = useState<Plan>(() => load<Plan>(K_PLAN, 'free'));
   useEffect(() => {
     save(K_PLAN, plan);
   }, [plan]);
-  const upgradeDemo = useCallback(() => setPlan('pro'), []);
+  const upgradeDemo = useCallback((p: Plan = 'pro') => setPlan(p), []);
   const downgrade = useCallback(() => setPlan('free'), []);
-  return { plan, isPro: plan === 'pro', upgradeDemo, downgrade };
+  return { plan, isPro: plan !== 'free', isBusiness: plan === 'business', upgradeDemo, downgrade };
+}
+
+export function useShopName() {
+  const [shopName, setShopName] = useState<string>(() => load<string>(K_SHOP_NAME, ''));
+  useEffect(() => {
+    save(K_SHOP_NAME, shopName);
+  }, [shopName]);
+  return { shopName, setShopName };
 }
 
 export function useLang() {

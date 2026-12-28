@@ -1,5 +1,5 @@
 export type Lang = 'en' | 'ur';
-export type Plan = 'free' | 'pro';
+export type Plan = 'free' | 'pro' | 'business';
 export type EntryType = 'udhaar' | 'payment';
 export type RiskLevel = 'green' | 'yellow' | 'red';
 export type RiskReasonCode =

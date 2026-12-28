@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.creditledger.app',
-  appName: 'CreditLedger AI',
+  appId: 'com.trustledger.app',
+  appName: 'TrustLedger AI',
   webDir: 'dist',
 };
 
