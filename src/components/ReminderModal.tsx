@@ -14,9 +14,10 @@ interface ReminderModalProps {
   balance: number;
   days: number;
   risk: RiskLevel;
+  shopName?: string;
 }
 
-export default function ReminderModal({ open, onClose, t, name, phone, balance, days, risk }: ReminderModalProps) {
+export default function ReminderModal({ open, onClose, t, name, phone, balance, days, risk, shopName = '' }: ReminderModalProps) {
   const tones = tonesForRisk(risk);
   const [tone, setTone] = useState(tones[0].key);
 
@@ -27,10 +28,10 @@ export default function ReminderModal({ open, onClose, t, name, phone, balance, 
     setTone(tones[0].key);
   }
 
-  const msg = buildReminder({ tone, shopName: 'hamara dukán', customerName: name, balance, days });
+  const msg = buildReminder({ tone, shopName: shopName.trim() || 'hamara dukán', customerName: name, balance, days });
   const [edited, setEdited] = useState<string | null>(null);
   const [seedMsg, setSeedMsg] = useState('');
-  const computed = buildReminder({ tone, shopName: 'hamara dukán', customerName: name, balance, days });
+  const computed = buildReminder({ tone, shopName: shopName.trim() || 'hamara dukán', customerName: name, balance, days });
   if (seedMsg !== computed) {
     setSeedMsg(computed);
     setEdited(null);
