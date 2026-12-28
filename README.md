@@ -1,6 +1,5 @@
 # TrustLedger AI
 
-[![Open in Bolt](https://bolt.new/static/open-in-bolt.svg)](https://bolt.new/~/sb1-ezmnkrma)
 
 Udhaar (credit) ledger for small shopkeepers: voice or manual entry, rule-based risk colours, WhatsApp reminder texts, CSV/PDF export, packaged for Android with Capacitor 9.
 
@@ -21,7 +20,7 @@ Udhaar (credit) ledger for small shopkeepers: voice or manual entry, rule-based 
 | Save + Share on Android | Partial | CSV/JSON/PDF are written to the app cache with `@capacitor/filesystem` and handed to the Android share sheet with `@capacitor/share`. Code compiles as part of the Android project; **not yet tested on a physical device**. |
 | Free / Pro / Business plan gating | Working (simulated) | Plans are switched locally with "Simulate Upgrade (Demo)". **No payment provider, no real billing.** |
 | English / Urdu UI | Partial | Translation dictionary and RTL layout exist; not proofread by a native Urdu speaker, and reminders/PDF/print labels stay in English. |
-| Android debug APK build (CI) | Working | Capacitor 9 Android project regenerated as `com.trustledger.app`; the GitHub Actions workflow builds `app-debug.apk` and uploads the `trustledger-debug-apk` artifact (verified green on `main`). **The APK has not yet been installed or exercised on a phone** — see [Not yet verified](#not-yet-verified-be-aware). |
+| Android debug APK build (CI) | Working | Capacitor 9 Android project regenerated as `com.trustledger.app`; the GitHub Actions workflow builds `app-debug.apk` and uploads the `trustledger-debug-apk` artifact (verified green on `main`). **The APK has not yet been installed or exercised on a phone**|
 | Real payments / subscriptions | Planned | Pro ($5/month) and Business ($10/month) are displayed prices only. |
 | Cloud backup & sync | Planned | Marked "Coming soon" in the app. JSON backup is a local download/share only — **there is no restore/import yet**. |
 | Multiple shops | Planned | Listed as "Coming soon" on the Business card. |
