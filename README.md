@@ -231,7 +231,7 @@ The workflow is in [`.github/workflows/build-apk.yml`](.github/workflows/build-a
 4. Unzip it to get **`app-debug.apk`**.
 5. Install it on a phone (Android 8.0 / API 26 or newer): transfer the file and allow "Install unknown apps", or with a connected device run `adb install -r app-debug.apk`.
 
-What the workflow does: `ubuntu-latest`, Node 24, Temurin JDK 21, Android SDK setup plus `sdkmanager "platforms;android-37.0" "build-tools;36.0.0"`, then `npm ci` → `npm run typecheck` → `npm test` → `npm run build` → `npx cap sync android` → `chmod +x ./gradlew && ./gradlew assembleDebug --no-daemon` inside `android/` → upload `android/app/build/outputs/apk/debug/app-debug.apk` (fails if the file is missing).
+What the workflow does: `ubuntu-latest`, Node 24, Temurin JDK 21, checks that the runner's preinstalled Android SDK contains `platforms;android-37.0` and `build-tools;36.0.0` (installing them with `sdkmanager` only if the image lacks them), then `npm ci` → `npm run typecheck` → `npm test` → `npm run build` → `npx cap sync android` → `chmod +x ./gradlew && ./gradlew assembleDebug --no-daemon` inside `android/` → upload `android/app/build/outputs/apk/debug/app-debug.apk` (fails if the file is missing).
 
 > The APK is a **debug** build, signed automatically with the standard Android debug keystore. It is for testing/sideloading, not for Play Store submission. See the repository's **Actions** tab for the current build status.
 

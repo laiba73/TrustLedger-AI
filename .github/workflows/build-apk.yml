@@ -31,12 +31,19 @@ jobs:
           java-version: 21
           cache: gradle
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      # Capacitor 9 + AGP 9.4 compile against Android 17 (API 37) with Build Tools 36.0.0.
-      - name: Install Android SDK platform and build tools
-        run: sdkmanager "platforms;android-37.0" "build-tools;36.0.0"
+      # GitHub-hosted Ubuntu runners ship the Android SDK (ANDROID_HOME) with sdkmanager
+      # and preinstalled platforms/build-tools. Capacitor 9 + AGP 9.4 compile against
+      # Android 17 (API 37) with Build Tools 36.0.0; install them only if the image lacks them.
+      - name: Ensure Android SDK platform 37.0 and build tools 36.0.0
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -d "$ANDROID_HOME/platforms/android-37.0" ] || [ ! -d "$ANDROID_HOME/build-tools/36.0.0" ]; then
+            (yes || true) | "$SDKMANAGER" --licenses > /dev/null || true
+            (yes || true) | "$SDKMANAGER" "platforms;android-37.0" "build-tools;36.0.0" > /dev/null
+          fi
+          test -d "$ANDROID_HOME/platforms/android-37.0"
+          test -d "$ANDROID_HOME/build-tools/36.0.0"
+          echo "Android SDK: $ANDROID_HOME"
 
       - name: Install npm dependencies
         run: npm ci
