@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustLedger AI — Pitch Deck (Agora Edtech Sprint HCM 2026)</title>
+<style>
+  :root {
+    --ink: #0b2a21;
+    --muted: #5a7469;
+    --emerald-950: #04251c;
+    --emerald-900: #064e3b;
+    --emerald-800: #065f46;
+    --emerald-700: #047857;
+    --emerald-600: #059669;
+    --mint: #e8f6f0;
+    --mint-2: #d5efe4;
+    --bg: #f4faf7;
+    --line: #d3e6dd;
+    --amber: #f5b301;
+    --amber-dark: #8a4b08;
+    --amber-soft: #fff3d1;
+    --red: #b91c1c;
+    --red-soft: #fde8e8;
+    --green: #15803d;
+    --green-soft: #dcfce7;
+    --yellow: #a16207;
+    --yellow-soft: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0b1f1a; }
+  body { font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .deck { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 28px 0 60px; }
+  .slide {
+    position: relative; width: 1280px; height: 720px; flex: 0 0 auto; overflow: hidden;
+    background: var(--bg); padding: 46px 62px 54px; page-break-after: always; break-after: page;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .slide.dark { color: #fff; background: radial-gradient(900px 560px at 88% 8%, rgba(20,184,166,.32) 0%, rgba(20,184,166,0) 62%), linear-gradient(132deg, #04251c 0%, #064e3b 56%, #075e48 100%); }
+  .slide.dark::before { content: ""; position: absolute; right: -170px; bottom: -230px; width: 560px; height: 560px; border-radius: 50%; border: 1px solid rgba(255,255,255,.10); box-shadow: 0 0 0 70px rgba(255,255,255,.03), 0 0 0 150px rgba(255,255,255,.02); pointer-events: none; }
+
+  .eyebrow { font-size: 12.5px; font-weight: 800; letter-spacing: 1.9px; text-transform: uppercase; color: var(--emerald-700); margin: 0 0 10px; }
+  .dark .eyebrow { color: #fcd34d; }
+  h2.title { margin: 0; font-size: 37px; line-height: 1.12; font-weight: 800; letter-spacing: -0.6px; color: var(--emerald-950); max-width: 1130px; }
+  .dark h2.title { color: #fff; }
+  .sub { margin: 9px 0 0; font-size: 17px; line-height: 1.4; color: var(--muted); max-width: 1100px; }
+  .dark .sub { color: #c7e6da; }
+  .head { margin-bottom: 24px; }
+  .foot { position: absolute; left: 62px; right: 62px; bottom: 20px; display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: #7d948a; letter-spacing: .2px; }
+  .dark .foot { color: #9ec8ba; }
+  .foot b { color: var(--emerald-700); font-weight: 700; }
+  .dark .foot b { color: #fcd34d; }
+
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; box-shadow: 0 12px 30px rgba(6, 78, 59, .06); }
+  .card.soft { background: #eef8f4; box-shadow: none; }
+  .card.mint { background: linear-gradient(160deg, #ffffff 0%, #edf9f4 100%); }
+  .grid { display: grid; gap: 18px; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .small { font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+  .footnote { font-size: 12px; line-height: 1.45; color: #6e877c; margin-top: 12px; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: var(--mint); color: var(--emerald-800); border: 1px solid var(--mint-2); }
+  .tag.amber { background: var(--amber-soft); color: var(--amber-dark); border-color: #f7d98c; }
+  .tag.red { background: var(--red-soft); color: var(--red); border-color: #f6c9c9; }
+  .tag.green { background: var(--green-soft); color: var(--green); border-color: #b8ebc8; }
+  .tag.grey { background: #eef1f0; color: #4b6258; border-color: #dde5e1; }
+
+  /* ---------- Title & closing ---------- */
+  .hero { display: flex; align-items: center; height: 100%; gap: 34px; position: relative; z-index: 1; }
+  .hero-copy { flex: 1 1 auto; min-width: 0; padding-bottom: 6px; }
+  .hero h1 { margin: 14px 0 14px; font-size: 82px; line-height: 0.98; letter-spacing: -2.4px; font-weight: 800; color: #fff; }
+  .hero h1 span { color: #fcd34d; }
+  .hero .lead { font-size: 27px; line-height: 1.28; font-weight: 600; color: #e9f8f2; margin: 0 0 18px; max-width: 660px; }
+  .hero .desc { font-size: 16.5px; line-height: 1.5; color: #b9dccf; margin: 0 0 22px; max-width: 630px; }
+  .hero .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .hero .pills span { font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18); color: #e6f6ef; }
+  .hero .byline { font-size: 13.5px; color: #9ec8ba; }
+  .hero .byline b { color: #fff; font-weight: 700; }
+  .hero-phone { flex: 0 0 auto; position: relative; margin-right: 26px; }
+  .hero-phone::before { content: ""; position: absolute; inset: -46px -40px -34px -40px; border-radius: 50%; background: radial-gradient(closest-side, rgba(252,211,77,.25), rgba(252,211,77,0)); filter: blur(6px); }
+  .phone { position: relative; overflow: hidden; background: #fff; border-radius: 26px; box-shadow: 0 0 0 6px #0b2a21, 0 28px 54px rgba(0, 20, 14, .45); aspect-ratio: 412 / 900; }
+  .phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .phone.h620 { height: 620px; }
+  .phone.h590 { height: 590px; }
+  .phone.h545 { height: 545px; }
+  .phone.h440 { height: 440px; }
+  .phone.shadow-soft { box-shadow: 0 0 0 5px #0b2a21, 0 20px 40px rgba(6, 78, 59, .22); }
+
+  /* ---------- Problem ---------- */
+  .problem-row { display: flex; gap: 16px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; box-shadow: 0 10px 24px rgba(6,78,59,.05); }
+  .problem-row .n { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: var(--red-soft); color: var(--red); font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .problem-row h3 { margin: 0 0 3px; font-size: 19px; color: var(--emerald-950); letter-spacing: -0.2px; }
+  .problem-row p { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+  .stat-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; box-shadow: 0 10px 24px rgba(6,78,59,.05); }
+  .stat-card .big { font-size: 39px; font-weight: 800; letter-spacing: -1px; color: var(--emerald-800); line-height: 1; }
+  .stat-card p { margin: 6px 0 4px; font-size: 14.5px; line-height: 1.35; font-weight: 600; color: var(--ink); }
+  .stat-card .src { font-size: 11.5px; color: #7d948a; line-height: 1.3; }
+  .insight { margin-top: 16px; background: var(--emerald-900); color: #e6f6ef; border-radius: 14px; padding: 13px 20px; font-size: 15.5px; font-weight: 600; }
+  .insight b { color: #fcd34d; }
+
+  /* ---------- Tables ---------- */
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; line-height: 1.38; }
+  th { text-align: left; font-size: 11.5px; letter-spacing: 1.1px; text-transform: uppercase; color: #6b8478; font-weight: 800; padding: 0 14px 9px; }
+  td { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 14px; vertical-align: top; color: #25453a; }
+  tr td:first-child { border-left: 1px solid var(--line); border-top-left-radius: 12px; border-bottom-left-radius: 12px; font-weight: 700; color: var(--emerald-950); }
+  tr td:last-child { border-right: 1px solid var(--line); border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+  tr + tr td { border-top: 1px solid var(--line); }
+  tbody tr { filter: drop-shadow(0 6px 12px rgba(6,78,59,.04)); }
+  tr.us td { background: var(--emerald-900); color: #d9f2e8; border-color: #0b5d48; }
+  tr.us td:first-child { color: #fff; }
+  tr.us td b { color: #fcd34d; }
+
+  /* ---------- Solution rows ---------- */
+  .step { display: flex; gap: 16px; align-items: flex-start; padding: 13px 0; border-bottom: 1px solid #dfeee8; }
+  .step:last-child { border-bottom: 0; padding-bottom: 0; }
+  .step:first-child { padding-top: 4px; }
+  .step .num { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 13px; background: var(--emerald-900); color: #fcd34d; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; letter-spacing: .4px; }
+  .step h3 { margin: 1px 0 3px; font-size: 20px; letter-spacing: -0.3px; color: var(--emerald-950); }
+  .step p { margin: 0; font-size: 14.5px; line-height: 1.48; color: var(--muted); }
+  .step p b { color: var(--emerald-800); }
+  .quote-chip { display: inline-block; background: var(--mint); border: 1px solid var(--mint-2); border-radius: 8px; padding: 1px 7px; font-size: 13.5px; color: var(--emerald-800); font-weight: 700; }
+
+  /* ---------- Screens row ---------- */
+  .shots { display: flex; justify-content: space-between; gap: 22px; }
+  .shot { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .shot .cap { margin-top: 12px; font-size: 13px; line-height: 1.38; color: var(--muted); max-width: 245px; }
+  .shot .cap b { display: block; color: var(--emerald-950); font-size: 14.5px; margin-bottom: 2px; }
+
+  /* ---------- Architecture ---------- */
+  .arch-wrap { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 10px; box-shadow: 0 14px 30px rgba(6,78,59,.08); }
+  .arch-wrap img { display: block; width: 100%; height: auto; border-radius: 11px; }
+  .why-item { display: flex; gap: 13px; align-items: flex-start; margin-bottom: 14px; }
+  .why-item .dot { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px; background: var(--mint); color: var(--emerald-800); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; margin-top: 1px; }
+  .why-item h4 { margin: 0 0 2px; font-size: 16px; color: var(--emerald-950); }
+  .why-item p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+  .stack-strip { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack-strip span { font-size: 11.5px; font-weight: 700; color: var(--emerald-800); background: var(--mint); border: 1px solid var(--mint-2); padding: 4px 9px; border-radius: 7px; }
+
+  /* ---------- Proof stats ---------- */
+  .proof-stat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 17px 18px; box-shadow: 0 10px 24px rgba(6,78,59,.05); }
+  .proof-stat .k { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; color: var(--emerald-700); margin-bottom: 7px; }
+  .proof-stat .v { font-size: 31px; font-weight: 800; letter-spacing: -0.8px; color: var(--emerald-950); line-height: 1.05; }
+  .proof-stat .v small { font-size: 15px; font-weight: 700; color: var(--emerald-700); letter-spacing: 0; }
+  .proof-stat p { margin: 7px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+  .rules { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .rule { font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 8px; border: 1px solid transparent; }
+  .rule.red { background: var(--red-soft); color: var(--red); border-color: #f4c7c7; }
+  .rule.yellow { background: var(--yellow-soft); color: var(--yellow); border-color: #f2dc9c; }
+  .rule.green { background: var(--green-soft); color: var(--green); border-color: #b9e6c8; }
+  .rule.grey { background: #eef1f0; color: #456054; border-color: #dbe4e0; }
+
+  /* ---------- Status columns ---------- */
+  .status-col { border-radius: 18px; padding: 20px 22px; background: #fff; border: 1px solid var(--line); box-shadow: 0 12px 28px rgba(6,78,59,.06); display: flex; flex-direction: column; }
+  .status-col .sh { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
+  .status-col .sh span.ico { width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #fff; }
+  .status-col h3 { margin: 0; font-size: 19px; letter-spacing: -0.2px; }
+  .status-col ul { margin: 0; padding: 0; list-style: none; }
+  .status-col li { position: relative; padding: 0 0 0 18px; margin-bottom: 9px; font-size: 14px; line-height: 1.42; color: #2c4a3f; }
+  .status-col li::before { content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .45; }
+  .status-col li b { color: var(--emerald-950); }
+  .col-work { border-top: 5px solid #16a34a; }
+  .col-work .ico { background: #16a34a; }
+  .col-partial { border-top: 5px solid #f59e0b; }
+  .col-partial .ico { background: #f59e0b; }
+  .col-plan { border-top: 5px solid #94a3b8; }
+  .col-plan .ico { background: #94a3b8; }
+
+  /* ---------- WHO ---------- */
+  .persona li { margin-bottom: 10px; font-size: 15px; line-height: 1.42; color: #2c4a3f; }
+  .who-card { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; box-shadow: 0 10px 24px rgba(6,78,59,.05); }
+  .who-card .badge { flex: 0 0 auto; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--emerald-800); background: var(--mint); border: 1px solid var(--mint-2); padding: 5px 9px; border-radius: 8px; margin-top: 2px; }
+  .who-card h4 { margin: 0 0 3px; font-size: 17px; color: var(--emerald-950); }
+  .who-card p { margin: 0; font-size: 14px; line-height: 1.44; color: var(--muted); }
+  .who-card.alt .badge { background: var(--amber-soft); color: var(--amber-dark); border-color: #f6d88c; }
+
+  /* ---------- Market math ---------- */
+  .math-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px 18px; box-shadow: 0 12px 28px rgba(6,78,59,.06); }
+  .math-card .mc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .math-card h3 { margin: 0; font-size: 21px; letter-spacing: -0.2px; color: var(--emerald-950); }
+  .math-card .flag { font-size: 12px; font-weight: 800; color: var(--emerald-700); background: var(--mint); padding: 5px 10px; border-radius: 8px; }
+  .math-line { padding: 11px 0; border-bottom: 1px dashed #d9e9e2; }
+  .math-line:last-of-type { border-bottom: 0; }
+  .math-line .lab { font-size: 11.5px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; color: var(--emerald-700); margin-bottom: 3px; }
+  .math-line .eq { font-size: 16.5px; line-height: 1.38; color: var(--emerald-950); font-weight: 600; }
+  .math-line .eq b { color: var(--emerald-800); font-weight: 800; }
+  .math-line .eq .res { background: var(--amber-soft); border-radius: 6px; padding: 1px 6px; font-weight: 800; color: var(--amber-dark); }
+  .math-line .note { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+  /* ---------- Pricing ---------- */
+  .price-card { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; box-shadow: 0 12px 28px rgba(6,78,59,.06); display: flex; flex-direction: column; }
+  .price-card.featured { background: linear-gradient(160deg, #064e3b 0%, #075e48 100%); color: #d9f2e8; border-color: #064e3b; box-shadow: 0 18px 36px rgba(6,78,59,.25); }
+  .price-card .plan { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--emerald-700); }
+  .price-card.featured .plan { color: #fcd34d; }
+  .price-card .amt { margin: 6px 0 2px; font-size: 40px; font-weight: 800; letter-spacing: -1.4px; color: var(--emerald-950); line-height: 1.05; }
+  .price-card.featured .amt { color: #fff; }
+  .price-card .amt small { font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+  .price-card.featured .amt small { color: #b9dccf; }
+  .price-card .for { font-size: 12.5px; margin: 0 0 12px; color: var(--muted); }
+  .price-card.featured .for { color: #b9dccf; }
+  .price-card ul { margin: 0 0 12px; padding: 0; list-style: none; }
+  .price-card li { position: relative; padding-left: 18px; font-size: 14px; line-height: 1.42; margin-bottom: 7px; color: #27473b; }
+  .price-card li::before { content: ""; position: absolute; left: 0; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+  .price-card.featured li { color: #e2f5ee; }
+  .price-card.featured li::before { background: #fcd34d; }
+  .price-card .local { margin-top: auto; font-size: 12.5px; line-height: 1.4; background: var(--mint); border-radius: 10px; padding: 8px 10px; color: var(--emerald-800); }
+  .price-card.featured .local { background: rgba(255,255,255,.10); color: #d9f2e8; }
+  .price-card .local b { font-weight: 800; }
+  .callout { border-radius: 14px; padding: 13px 18px; font-size: 14.5px; line-height: 1.42; background: #fff; border: 1px solid var(--line); }
+  .callout.amber { background: var(--amber-soft); border-color: #f5d88a; color: #6b3c06; }
+  .callout.emerald { background: var(--emerald-900); border-color: var(--emerald-900); color: #dff3eb; }
+  .callout b { font-weight: 800; }
+  .callout.emerald b { color: #fcd34d; }
+
+  /* ---------- Revenue ---------- */
+  .rev-table td { font-size: 15px; padding: 11px 14px; }
+  .rev-table tr.base td { background: #064e3b; color: #d9f2e8; border-color: #0b5d48; }
+  .rev-table tr.base td:first-child { color: #fff; }
+  .rev-table tr.base td b { color: #fcd34d; }
+  .formula { margin-top: 12px; background: #eef8f4; border: 1px solid var(--mint-2); border-radius: 12px; padding: 10px 16px; font-size: 13.5px; line-height: 1.5; color: #24463a; }
+  .formula b { color: var(--emerald-800); }
+
+  /* ---------- Moat / roadmap ---------- */
+  .win-item { display: flex; gap: 12px; margin-bottom: 12px; align-items: flex-start; }
+  .win-item .wi { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 9px; background: var(--mint); color: var(--emerald-800); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; margin-top: 2px; }
+  .win-item h4 { margin: 0 0 2px; font-size: 15.5px; color: var(--emerald-950); }
+  .win-item p { margin: 0; font-size: 13.5px; line-height: 1.42; color: var(--muted); }
+  .phase { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 15px 18px 15px 20px; box-shadow: 0 10px 24px rgba(6,78,59,.05); margin-bottom: 11px; }
+  .phase::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 4px; border-radius: 0 4px 4px 0; background: var(--emerald-600); }
+  .phase.p2::before { background: var(--amber); }
+  .phase.p3::before { background: #64748b; }
+  .phase .when { font-size: 11.5px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; color: var(--emerald-700); margin-bottom: 3px; }
+  .phase h4 { margin: 0 0 3px; font-size: 16px; color: var(--emerald-950); }
+  .phase p { margin: 0; font-size: 13.2px; line-height: 1.42; color: var(--muted); }
+
+  /* ---------- Edtech ---------- */
+  .edu-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; box-shadow: 0 12px 28px rgba(6,78,59,.06); }
+  .edu-card .ei { width: 38px; height: 38px; border-radius: 12px; background: var(--amber-soft); color: var(--amber-dark); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; margin-bottom: 11px; }
+  .edu-card h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.2px; color: var(--emerald-950); }
+  .edu-card p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+  .edu-card p b { color: var(--emerald-800); }
+  .bigquote { margin-top: 18px; background: var(--emerald-900); color: #fff; border-radius: 16px; padding: 17px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .bigquote .q { font-size: 20px; font-weight: 700; letter-spacing: -0.2px; line-height: 1.3; }
+  .bigquote .q span { color: #fcd34d; }
+  .bigquote .n { font-size: 12.5px; line-height: 1.4; color: #b9dccf; text-align: right; max-width: 360px; }
+
+  /* ---------- Scorecard ---------- */
+  .score-table td { font-size: 13.5px; padding: 10px 13px; }
+  .score-table td:first-child { width: 250px; }
+  .score-table td:nth-child(2) { font-weight: 500; color: #2c4a3f; }
+  .score-table td:last-child { width: 120px; white-space: nowrap; color: var(--emerald-700); font-weight: 700; font-size: 12.5px; }
+  .rulecheck { margin-top: 12px; background: var(--mint); border: 1px solid var(--mint-2); border-radius: 12px; padding: 10px 16px; font-size: 13px; line-height: 1.5; color: #24463a; }
+  .rulecheck b { color: var(--emerald-800); }
+
+  /* ---------- QA mode (only when opened with #sN) ---------- */
+  body.qa .deck { display: block; padding: 0; gap: 0; background: #0b1f1a; }
+  body.qa .slide { display: none; }
+  body.qa .slide.on { display: block; }
+
+  @media print {
+    html, body { background: #fff; }
+    .deck { display: block; padding: 0; gap: 0; }
+    .slide { margin: 0; box-shadow: none; }
+  }
+  @page { size: 1280px 720px; margin: 0; }
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<!-- ============================== 1. TITLE ============================== -->
+<section class="slide dark" id="s1">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Agora Edtech Sprint (HCM) · VisionTech · 2026</p>
+      <h1>TrustLedger <span>AI</span></h1>
+      <p class="lead">Speak your udhaar. See who to remind. Stay offline, stay private.</p>
+      <p class="desc">A voice-first credit ledger for small shopkeepers. One sentence in English, Roman Urdu or Urdu script becomes a clean entry, a clear risk flag and a ready WhatsApp reminder.</p>
+      <div class="pills">
+        <span>Voice-first · 3 language styles</span>
+        <span>No sign-up · No server</span>
+        <span>Explainable rules, not a black box</span>
+        <span>Android APK built in CI</span>
+      </div>
+      <p class="byline">Built by <b>Laiba (solo)</b> · Working web app + Android debug build</p>
+    </div>
+    <div class="hero-phone">
+      <div class="phone h590"><img src="screenshots/01-home.png" alt="TrustLedger AI home screen"></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>TrustLedger AI</b> · Pitch deck</span><span>01 / 16</span></div>
+</section>
+
+<!-- ============================== 2. PROBLEM ============================== -->
+<section class="slide" id="s2">
+  <div class="head">
+    <p class="eyebrow">01 · The problem</p>
+    <h2 class="title">Small shops run on trust. Their records don't.</h2>
+    <p class="sub">In a kiryana store, giving udhaar is normal. Tracking it should not depend on memory or a paper notebook.</p>
+  </div>
+  <div class="grid" style="grid-template-columns: 1.05fr 0.95fr; gap: 28px;">
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="problem-row">
+        <div class="n">01</div>
+        <div><h3>Records get lost</h3><p>A paper khata gets torn, wet or misplaced. Memory forgets who paid, how much and when.</p></div>
+      </div>
+      <div class="problem-row">
+        <div class="n">02</div>
+        <div><h3>Late payers stay hidden</h3><p>When balances sit in a notebook, nobody notices who crossed 30 days — until the money is gone.</p></div>
+      </div>
+      <div class="problem-row">
+        <div class="n">03</div>
+        <div><h3>Asking for money is awkward</h3><p>Writing a reminder takes time and feels rude. So the shopkeeper waits, and the cash stays out.</p></div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="stat-card">
+        <div class="big">2.7M</div>
+        <p>retail shops in Pakistan — most run by 1–3 people.</p>
+        <div class="src">Pakistan Bureau of Statistics, Economic Census 2023/24</div>
+      </div>
+      <div class="stat-card">
+        <div class="big">113.3M</div>
+        <p>adults in Pakistan do not have a bank account.</p>
+        <div class="src">World Bank, Global Findex 2025 (2024 data)</div>
+      </div>
+      <div class="stat-card">
+        <div class="big">39%</div>
+        <p>of MSMEs in emerging markets are fully or partly credit-constrained.</p>
+        <div class="src">IFC, MSME Finance Gap 2026 (2023 data)</div>
+      </div>
+    </div>
+  </div>
+  <div class="insight">When small credit is not tracked, it quietly turns into <b>lost cash</b> and <b>broken trust</b>.</div>
+  <div class="foot"><span><b>TrustLedger AI</b> · The problem</span><span>02 / 16</span></div>
+</section>
+
+<!-- ============================== 3. GAP ============================== -->
+<section class="slide" id="s3">
+  <div class="head" style="margin-bottom:16px;">
+    <p class="eyebrow">02 · The gap</p>
+    <h2 class="title">Powerful khata apps exist. Our shopkeeper needs something smaller.</h2>
+  </div>
+  <table>
+    <thead>
+      <tr><th style="width:17%">Today's option</th><th style="width:22%">Setup &amp; data</th><th style="width:27%">What it does well</th><th style="width:34%">Gap for the smallest shop</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Paper khata / memory</td><td>None. No account, works offline.</td><td>Familiar, cheap, zero learning.</td><td>No totals, no search, no reminders. Easily lost; disputes are hard to settle.</td></tr>
+      <tr><td>Spreadsheets</td><td>Needs setup and some skill.</td><td>Flexible formulas and reports.</td><td>Clumsy on a phone. Easy to break. Not how shopkeepers think.</td></tr>
+      <tr><td>Cloud khata apps*</td><td>Sign-up, app account and cloud sync.</td><td>Backup, multi-device login, SMS/WhatsApp reminders, reports.</td><td>More setup and more features than a tiny shop needs. Records live in the cloud.</td></tr>
+      <tr><td>Full accounting / POS</td><td>Heavy setup; often paid.</td><td>Inventory, invoicing, tax reports.</td><td>Overkill for a few hundred small udhaar entries.</td></tr>
+      <tr class="us"><td>TrustLedger AI</td><td><b>No sign-up, no server.</b> ~5 MB Android app.</td><td><b>Trilingual voice draft</b>, explainable risk colours, tone-ordered WhatsApp text, exports.</td><td>Not for you yet if you need cloud sync or multi-shop — those are on our roadmap.</td></tr>
+    </tbody>
+  </table>
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:22px; margin-top:14px;">
+    <div class="insight" style="margin-top:0; flex:1;">Our bet: the smallest shops do not need more features. They need <b>less friction</b> — speak, see, remind, done.</div>
+  </div>
+  <p class="footnote" style="margin-top:8px;">*Khatabook, OkCredit, Udhaar Book, DigiKhata — based on their public product pages (Dec 2026). This is a positioning view, not a lab test. We are not claiming they lack every feature.</p>
+  <div class="foot"><span><b>TrustLedger AI</b> · The gap</span><span>03 / 16</span></div>
+</section>
+
+<!-- ============================== 4. SOLUTION ============================== -->
+<section class="slide" id="s4">
+  <div class="head" style="margin-bottom:14px;">
+    <p class="eyebrow">03 · The solution</p>
+    <h2 class="title">One sentence. One tap. The whole khata stays in order.</h2>
+  </div>
+  <div style="display:flex; gap:40px; align-items:center;">
+    <div style="flex:1 1 auto;">
+      <div class="step">
+        <div class="num">01</div>
+        <div><h3>Speak it</h3><p><span class="quote-chip">“Ali ko 500 ka udhaar diya”</span> becomes <b>Ali · Rs 500 · Udhaar</b>. English, Roman Urdu or Urdu script. The draft is always shown and fully editable before saving.</p></div>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <div><h3>See it</h3><p>Balance = udhaar minus payments. Every customer gets a <b>red, yellow or green</b> flag with a plain reason — “No payment for over 30 days” — not a black box.</p></div>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <div><h3>Remind it</h3><p>The Home screen shows the <b>top 3 people to nudge</b> (red first, then largest balance). Risk picks the tone; WhatsApp opens with the editable message ready to send.</p></div>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <div><h3>Keep it</h3><p><b>Offline-first.</b> No account, no server, no analytics. CSV, PDF and JSON leave the phone only when the shopkeeper chooses.</p></div>
+      </div>
+    </div>
+    <div style="flex:0 0 auto;"><div class="phone h545 shadow-soft"><img src="screenshots/10-voice-confirm.png" alt="Voice entry draft confirmation"></div></div>
+  </div>
+  <div class="foot"><span><b>TrustLedger AI</b> · The solution</span><span>04 / 16</span></div>
+</section>
+
+<!-- ============================== 5. SCREENS ============================== -->
+<section class="slide" id="s5">
+  <div class="head" style="margin-bottom:12px;">
+    <p class="eyebrow">04 · Product tour</p>
+    <h2 class="title">From voice to reminder in seconds.</h2>
+    <p class="sub">Real screens from the working web app, captured at a 412 px mobile view with sample data.</p>
+  </div>
+  <div class="shots" style="padding:0 8px;">
+    <div class="shot">
+      <div class="phone h440"><img src="screenshots/01-home.png" alt="Home dashboard"></div>
+      <div class="cap"><b>Home</b>Who owes what — and who to remind first.</div>
+    </div>
+    <div class="shot">
+      <div class="phone h440"><img src="screenshots/09-voice-listening.png" alt="Voice entry listening and editable draft"></div>
+      <div class="cap"><b>Speak</b>Live transcript turns into an editable draft.</div>
+    </div>
+    <div class="shot">
+      <div class="phone h440"><img src="screenshots/04-reminder.png" alt="WhatsApp reminder with firm tone selected"></div>
+      <div class="cap"><b>Remind</b>Friendly, firm or formal text for WhatsApp.</div>
+    </div>
+    <div class="shot">
+      <div class="phone h440"><img src="screenshots/07-reports-pro.png" alt="Reports with Pro features unlocked"></div>
+      <div class="cap"><b>Reports</b>Overdue total, CSV, PDF and JSON backup by plan.</div>
+    </div>
+  </div>
+  <div class="foot"><span><b>TrustLedger AI</b> · Product tour</span><span>05 / 16</span></div>
+</section>
+
+<!-- ============================== 6. ARCHITECTURE ============================== -->
+<section class="slide" id="s6">
+  <div class="head" style="margin-bottom:16px;">
+    <p class="eyebrow">05 · How it works</p>
+    <h2 class="title">Simple on purpose. Your data never leaves your phone.</h2>
+  </div>
+  <div style="display:flex; gap:26px; align-items:flex-start;">
+    <div class="arch-wrap" style="flex: 1 1 58%;"><img src="../architecture.svg" alt="TrustLedger AI architecture diagram"></div>
+    <div style="flex: 1 1 42%; padding-top:4px;">
+      <div class="why-item">
+        <div class="dot">1</div>
+        <div><h4>No server = no bill, no breach, no lock-in</h4><p>Customers, entries, plan and language live in on-device <b>localStorage</b>. There is no backend, no account and no analytics.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="dot">2</div>
+        <div><h4>Rules, not black boxes</h4><p>Six ordered risk rules and a deterministic voice parser live in pure TypeScript functions — documented and tested at every boundary.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="dot">3</div>
+        <div><h4>One codebase, two homes</h4><p>The same React app runs in the browser and in a Capacitor 9 Android shell. Only speech and file sharing switch adapters.</p></div>
+      </div>
+      <div class="why-item" style="margin-bottom:0;">
+        <div class="dot">4</div>
+        <div><h4>Small enough for a first phone</h4><p>The debug APK is <b>5.0 MB</b> and supports Android 8.0+ (minSdk 26). Speech on Android needs internet and Google's speech service; every other feature does not.</p></div>
+      </div>
+      <div class="stack-strip">
+        <span>React 18</span><span>TypeScript 5.5</span><span>Vite 5</span><span>Tailwind 3</span><span>Capacitor 9.2.1</span><span>AGP 9.4.1</span><span>Gradle 9.8.2</span><span>GitHub Actions</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span><b>TrustLedger AI</b> · Architecture</span><span>06 / 16</span></div>
+</section>
+
+<!-- ============================== 7. PROOF ============================== -->
+<section class="slide" id="s7">
+  <div class="head" style="margin-bottom:18px;">
+    <p class="eyebrow">06 · Technical implementation</p>
+    <h2 class="title">Built like a product, not a weekend demo.</h2>
+  </div>
+  <div class="grid g4" style="margin-bottom:16px;">
+    <div class="proof-stat">
+      <div class="k">Unit tests</div>
+      <div class="v">63 <small>/ 63 pass</small></div>
+      <p>Risk rules 18 · voice parser 29 · reminders &amp; phone links 13 · CSV/HTML exports 3.</p>
+    </div>
+    <div class="proof-stat">
+      <div class="k">Android debug APK</div>
+      <div class="v">5.0 <small>MB</small></div>
+      <p>Built by GitHub Actions on <b>main</b>; artifact verified (5,281,752 bytes, 466 entries).</p>
+    </div>
+    <div class="proof-stat">
+      <div class="k">Voice styles parsed</div>
+      <div class="v">3</div>
+      <p>English, Roman Urdu and Urdu script — 29 example sentences verified by unit tests.</p>
+    </div>
+    <div class="proof-stat">
+      <div class="k">Servers · accounts · analytics</div>
+      <div class="v">0</div>
+      <p>Data stays on the device. No LLM call, no tracking, no monthly hosting bill.</p>
+    </div>
+  </div>
+  <div class="grid g2" style="gap:18px;">
+    <div class="card" style="padding:18px 22px;">
+      <h3 style="margin:0 0 6px; font-size:19px; color:var(--emerald-950);">Every push runs the whole pipeline</h3>
+      <p class="small" style="font-size:13.5px; margin:0 0 10px; color:#3c5a4f;"><b>GitHub Actions:</b> npm ci → typecheck → 63 tests → production build → Capacitor sync → Gradle <code>assembleDebug</code> → upload APK artifact.</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <span class="tag green">Workflow green on main</span>
+        <span class="tag">TypeScript clean</span>
+        <span class="tag">ESLint clean</span>
+        <span class="tag">Capacitor sync OK</span>
+      </div>
+    </div>
+    <div class="card" style="padding:18px 22px;">
+      <h3 style="margin:0 0 8px; font-size:19px; color:var(--emerald-950);">“AI” you can explain</h3>
+      <div class="rules" style="margin-top:0;">
+        <span class="rule green">balance ≤ 0 → Green · settled</span>
+        <span class="rule red">&gt; 30 days → Red</span>
+        <span class="rule red">over credit limit → Red</span>
+        <span class="rule yellow">&gt; 14 days → Yellow</span>
+        <span class="rule yellow">≥ 80% of limit → Yellow</span>
+        <span class="rule green">otherwise → Green</span>
+      </div>
+      <p class="small" style="font-size:12.5px; margin:10px 0 0;">First matching rule wins. 14/15-day, 30/31-day and 80%/100% boundaries are tested. <b>Not ML, not an LLM.</b></p>
+    </div>
+  </div>
+  <div class="foot"><span><b>TrustLedger AI</b> · Technical proof</span><span>07 / 16</span></div>
+</section>
+
+<!-- ============================== 8. HONEST STATUS ============================== -->
+<section class="slide" id="s8">
+  <div class="head" style="margin-bottom:16px;">
+    <p class="eyebrow">07 · Honest status</p>
+    <h2 class="title">What works today — and what does not.</h2>
+  </div>
+  <div class="grid g3" style="gap:16px;">
+    <div class="status-col col-work">
+      <div class="sh"><span class="ico">✓</span><h3>Working now</h3></div>
+      <ul>
+        <li>Customer &amp; entry management (add, edit, delete, search)</li>
+        <li>Balance + 6 ordered risk rules with plain reasons</li>
+        <li>Trilingual voice parser — 29 tests</li>
+        <li>WhatsApp text builder + Pakistani number handling — 13 tests</li>
+        <li>CSV / PDF / JSON export builders on the web</li>
+        <li>Free / Pro / Business gating — <b>simulated</b></li>
+        <li>CI debug APK artifact on every push</li>
+      </ul>
+    </div>
+    <div class="status-col col-partial">
+      <div class="sh"><span class="ico">!</span><h3>Partial — needs proof</h3></div>
+      <ul>
+        <li><b>Native voice capture:</b> code compiles, <b>not tested on a phone</b></li>
+        <li><b>Android share sheet, FileProvider, WhatsApp open:</b> untested on a phone</li>
+        <li><b>Web live mic capture:</b> implemented, not tested in a live session this revision</li>
+        <li><b>Urdu UI:</b> translated, not proofread by a native speaker; reminders and PDF stay in English</li>
+      </ul>
+    </div>
+    <div class="status-col col-plan">
+      <div class="sh"><span class="ico">…</span><h3>Planned — not built</h3></div>
+      <ul>
+        <li>Real payments / checkout</li>
+        <li>JSON restore / import</li>
+        <li>Cloud backup &amp; multiple shops (“Coming soon” in app)</li>
+        <li>Automatic or scheduled reminders</li>
+        <li>Signed release, Play Store, iOS</li>
+        <li>Field data on parser accuracy or risk thresholds</li>
+      </ul>
+    </div>
+  </div>
+  <div class="insight" style="margin-top:16px;">The debug APK has <b>not yet been installed on a physical phone</b>. We say so in the README, the Devpost story and this slide. <b>Honesty is part of the product.</b></div>
+  <div class="foot"><span><b>TrustLedger AI</b> · Honest status</span><span>08 / 16</span></div>
+</section>
+
+<!-- ============================== 9. WHO ============================== -->
+<section class="slide" id="s9">
+  <div class="head" style="margin-bottom:16px;">
+    <p class="eyebrow">08 · WHO uses it</p>
+    <h2 class="title">WHO uses it: the shopkeeper everyone else skips.</h2>
+    <p class="sub">WHO = who uses the product. Our user is a micro-retailer who sells on trust.</p>
+  </div>
+  <div class="grid" style="grid-template-columns: 0.95fr 1.05fr; gap:22px;">
+    <div class="card mint" style="padding:18px 22px;">
+      <span class="tag" style="margin-bottom:10px;">Our user</span>
+      <ul class="persona" style="margin:12px 0 0; padding-left:20px;">
+        <li>Kiryana or general store, tuck shop, tailor, cosmetics shop or home-based seller.</li>
+        <li>1–3 people. No accountant. The phone is the only computer.</li>
+        <li>Gives small udhaar every day (example ticket: Rs 100–2,000).</li>
+        <li>Speaks Urdu at home; mixes Roman Urdu, Urdu and English on the phone.</li>
+        <li>Wants: <b>no sign-up, no English forms, no cloud account, no monthly bill for the basics.</b></li>
+      </ul>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div class="who-card">
+        <div class="badge">End user</div>
+        <div><h4>The shop owner</h4><p>Gives informal credit. Uses the app at the counter, several times a day.</p></div>
+      </div>
+      <div class="who-card">
+        <div class="badge">Beneficiary</div>
+        <div><h4>The customer — and the learning owner</h4><p>The customer gets a clear, polite statement. The owner learns credit habits from plain reasons, limit usage and the recovery rating.</p></div>
+      </div>
+      <div class="who-card alt">
+        <div class="badge">Payer</div>
+        <div><h4>Shop owner today · partners later</h4><p>Owner pays for Pro or Business. Later (not built): wholesalers and distributors as distribution partners; financial-literacy sponsors for in-app lessons.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="insight" style="margin-top:14px; background:#eef8f4; color:#24463a; font-weight:600;">Out of scope for now: large retailers who already run POS or full accounting software.</div>
+  <div class="foot"><span><b>TrustLedger AI</b> · WHO</span><span>09 / 16</span></div>
+</section>
+
+<!-- ============================== 10. MARKET MATH ============================== -->
+<section class="slide" id="s10">
+  <div class="head" style="margin-bottom:14px;">
+    <p class="eyebrow">09 · Market size — the WHO math</p>
+    <h2 class="title">From 2.7 million shops to 27 million worldwide.</h2>
+  </div>
+  <div class="grid g2" style="gap:18px;">
+    <div class="math-card">
+      <div class="mc-head"><h3>Pakistan</h3><span class="flag">Home market</span></div>
+      <div class="math-line">
+        <div class="lab">TAM · all retail shops</div>
+        <div class="eq">≈ <b>2.78 million</b> retail shops</div>
+        <div class="note">PBS Economic Census 2023/24: 2,779,899 retail shops (2,748,613 across four provinces).</div>
+      </div>
+      <div class="math-line">
+        <div class="lab">SAM · serviceable shops</div>
+        <div class="eq">2.78M × 60% smartphone × 50% give credit = <span class="res">834,000</span></div>
+        <div class="note">Shops that can run the app and actually sell on udhaar.</div>
+      </div>
+      <div class="math-line">
+        <div class="lab">SOM · Year 2 target</div>
+        <div class="eq">0.5% × 834,000 = <span class="res">4,170 active shops</span></div>
+        <div class="note">Our beachhead: one city, then a few districts.</div>
+      </div>
+    </div>
+    <div class="math-card">
+      <div class="mc-head"><h3>World</h3><span class="flag">Scalable market</span></div>
+      <div class="math-line">
+        <div class="lab">TAM · all MSMEs</div>
+        <div class="eq">≈ <b>420 million</b> MSMEs worldwide</div>
+        <div class="note">World Bank / IFC (2013): 420–510M MSMEs; 360–440M in emerging markets.</div>
+      </div>
+      <div class="math-line">
+        <div class="lab">SAM · serviceable shops</div>
+        <div class="eq">420M × 25% retail × 86% emerging × 60% smartphone × 50% give credit = <span class="res">27.1M</span></div>
+        <div class="note">Micro-retailers in emerging markets with a phone who sell on credit.</div>
+      </div>
+      <div class="math-line">
+        <div class="lab">SOM · Year 3 target</div>
+        <div class="eq">0.5% × 27.1M = <span class="res">135,450 active shops</span></div>
+        <div class="note">Still less than one shop in every 200 of the addressable market.</div>
+      </div>
+    </div>
+  </div>
+  <div class="callout amber" style="margin-top:14px; font-size:13px; line-height:1.45; padding:11px 16px;">
+    <b>Assumptions we must validate:</b> 60% of shop owners have a smartphone (PTA/PBS HIES 2024–25: 50% of people aged 10+ own a phone or smartphone, 96% of households own one; GSMA 2025: 68% of adults own a smartphone) · 50% of shops give informal credit · 25% of MSMEs are retail · 86% of MSMEs are in emerging markets (360–440M of 420–510M). <b>No traction is claimed.</b>
+  </div>
+  <div class="foot"><span><b>TrustLedger AI</b> · Market math</span><span>10 / 16</span></div>
+</section>
+
+<!-- ============================== 11. BUSINESS MODEL ============================== -->
+<section class="slide" id="s11">
+  <div class="head" style="margin-bottom:14px;">
+    <p class="eyebrow">10 · Business model</p>
+    <h2 class="title">Free to start. Fair to pay. Priced for real shops.</h2>
+    <p class="sub" style="margin-top:6px;">Free builds trust and habit. Pro and Business sell time-saving outputs, not basic bookkeeping.</p>
+  </div>
+  <div class="grid g3" style="gap:16px; margin-bottom:14px;">
+    <div class="price-card">
+      <div class="plan">Free</div>
+      <div class="amt">$0</div>
+      <p class="for">For every shopkeeper starting today</p>
+      <ul>
+        <li>Full customer ledger</li>
+        <li>Voice + manual entries</li>
+        <li>Risk colours with reasons</li>
+        <li>Top-3 reminders + basic WhatsApp text</li>
+        <li>Dashboard &amp; recovery rating</li>
+      </ul>
+      <div class="local"><b>Why free:</b> remove every reason not to try.</div>
+    </div>
+    <div class="price-card featured">
+      <div class="plan">Pro</div>
+      <div class="amt">$5 <small>/ month</small></div>
+      <p class="for">For shops that send statements and chase overdue money</p>
+      <ul>
+        <li>Everything in Free</li>
+        <li>CSV download</li>
+        <li>PDF statements</li>
+        <li>Overdue amount (over 30 days)</li>
+      </ul>
+      <div class="local"><b>Local price proposal:</b> PKR 300 / month (~$1.07) — not live yet.</div>
+    </div>
+    <div class="price-card">
+      <div class="plan">Business</div>
+      <div class="amt">$10 <small>/ month</small></div>
+      <p class="for">For busier shops and small chains</p>
+      <ul>
+        <li>Everything in Pro</li>
+        <li>Custom shop name on statements</li>
+        <li>JSON backup download</li>
+        <li>Priority reminder list</li>
+      </ul>
+      <div class="local"><b>Local price proposal:</b> PKR 600 / month. Cloud backup &amp; multi-shop: coming soon.</div>
+    </div>
+  </div>
+  <div class="grid g2" style="gap:14px;">
+    <div class="callout emerald"><b>Return on investment:</b> one recovered Rs 5,000 udhaar pays for 16+ months of local Pro (PKR 300 / month).</div>
+    <div class="callout amber"><b>Honest today:</b> upgrading is a “Simulate Upgrade (Demo)” button. No real payment is processed, and the app says so.</div>
+  </div>
+  <p class="footnote" style="margin-top:10px;"><b>Future revenue (not built):</b> Business cloud backup &amp; multi-shop · wholesale / distributor partnerships · sponsored financial-literacy lessons · consented, aggregated insights for lenders. We would never sell raw customer data.</p>
+  <div class="foot"><span><b>TrustLedger AI</b> · Business model</span><span>11 / 16</span></div>
+</section>
+
+<!-- ============================== 12. REVENUE MATH ============================== -->
+<section class="slide" id="s12">
+  <div class="head" style="margin-bottom:12px;">
+    <p class="eyebrow">11 · Revenue potential</p>
+    <h2 class="title">How the numbers could work.</h2>
+    <p class="sub" style="margin-top:6px;">World, Year 3 — three transparent scenarios built on the market funnel from slide 10.</p>
+  </div>
+  <table class="rev-table">
+    <thead>
+      <tr><th>Scenario (World · Year 3)</th><th>Active shops (% of 27.1M SAM)</th><th>Paid conversion</th><th>Blended ARPU</th><th>MRR</th><th>ARR</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Conservative</td><td>67,725 (0.25%)</td><td>5%</td><td>$5.00</td><td>~$16.9k</td><td><b>~$203k</b></td></tr>
+      <tr class="base"><td>Base</td><td>135,450 (0.50%)</td><td>8%</td><td>$5.50</td><td>~$59.6k</td><td><b>~$715k</b></td></tr>
+      <tr><td>Stretch</td><td>270,900 (1.00%)</td><td>12%</td><td>$6.00</td><td>~$195.0k</td><td><b>~$2.34M</b></td></tr>
+    </tbody>
+  </table>
+  <div class="formula">
+    <b>Formulas:</b> paying shops = SAM × penetration × paid% &nbsp;·&nbsp; MRR = paying shops × ARPU &nbsp;·&nbsp; ARR = MRR × 12 &nbsp;·&nbsp; base blend = 90% Pro ($5) + 10% Business ($10) = <b>$5.50</b>. &nbsp; Example (base): 27.1M × 0.5% × 8% = 10,836 paying shops × $5.50 = $59,598 MRR × 12 = <b>$715k ARR</b>.
+  </div>
+  <div class="grid g3" style="gap:14px; margin-top:14px;">
+    <div class="card" style="padding:15px 18px;">
+      <div class="tag" style="margin-bottom:8px;">Pakistan · Year 2 (base)</div>
+      <p style="margin:0; font-size:14px; line-height:1.48; color:#2c4a3f;">4,170 shops × 8% paid × PKR 300 / month = <b>334 paying shops</b> → PKR 100k MRR → <b>PKR 1.2M ARR</b> (~$4.3k). A small start — proof before scale.</p>
+    </div>
+    <div class="card" style="padding:15px 18px;">
+      <div class="tag" style="margin-bottom:8px;">Unit economics</div>
+      <p style="margin:0; font-size:14px; line-height:1.48; color:#2c4a3f;">Server cost per shop today: <b>$0</b>. Gross margin near <b>100%</b> before app-store fees (15–30%). Main cost is distribution — so distributor partnerships matter.</p>
+    </div>
+    <div class="card" style="padding:15px 18px;">
+      <div class="tag" style="margin-bottom:8px;">Why it scales</div>
+      <p style="margin:0; font-size:14px; line-height:1.48; color:#2c4a3f;">One codebase serves every market. Language and local price are layers, not rewrites. Later: Business tier and B2B partnerships add revenue on the same base.</p>
+    </div>
+  </div>
+  <p class="footnote" style="margin-top:10px;"><b>Illustrative scenarios, not a forecast.</b> There are no users or revenue yet. Paid conversion, ARPU and local pricing are assumptions we will test in the field.</p>
+  <div class="foot"><span><b>TrustLedger AI</b> · Revenue math</span><span>12 / 16</span></div>
+</section>
+
+<!-- ============================== 13. MOAT & ROADMAP ============================== -->
+<section class="slide" id="s13">
+  <div class="head" style="margin-bottom:14px;">
+    <p class="eyebrow">12 · Why we can win &amp; what's next</p>
+    <h2 class="title">Start narrow. Prove it. Then expand.</h2>
+  </div>
+  <div class="grid" style="grid-template-columns: 0.92fr 1.08fr; gap:24px;">
+    <div>
+      <div class="win-item"><div class="wi">1</div><div><h4>Fast where it matters</h4><p>Speaking an entry takes seconds. The draft is editable, so a mistake costs one tap, not a lost sale.</p></div></div>
+      <div class="win-item"><div class="wi">2</div><div><h4>Speaks how people actually speak</h4><p>English, Roman Urdu and Urdu script, with local names and number formats in one sentence.</p></div></div>
+      <div class="win-item"><div class="wi">3</div><div><h4>Trust as a feature</h4><p>No account, no server, no analytics — a promise a shopkeeper can understand in one line.</p></div></div>
+      <div class="win-item"><div class="wi">4</div><div><h4>Cheap to serve, easy to test</h4><p>Zero server cost and 63 fast unit tests make every change cheap and safe.</p></div></div>
+      <div class="callout amber" style="font-size:13.5px; padding:10px 14px;"><b>Honest note:</b> no users and no data moat yet. We have to earn it with speed, trust and field data.</div>
+    </div>
+    <div>
+      <div class="phase">
+        <div class="when">Now · MVP</div>
+        <h4>Working app + proof of engineering</h4>
+        <p>Web app, 63 passing tests, CI-built debug APK, simulated plans, honest status matrix.</p>
+      </div>
+      <div class="phase p2">
+        <div class="when">Next 90 days</div>
+        <h4>Earn the right to charge</h4>
+        <p>Install and test the APK on 3+ phones · 2–4 week trial with 5–10 shops · parser accuracy on 50–100 real utterances (target ≥80%) · real payments with local pricing · JSON restore · Urdu proofreading.</p>
+      </div>
+      <div class="phase p3" style="margin-bottom:0;">
+        <div class="when">Next 12 months</div>
+        <h4>Scale what works</h4>
+        <p>Opt-in cloud backup &amp; multi-shop · automatic reminders · signed release + Play Store · “Money Minute” lessons · wholesale / distributor partnerships · consented credit insights.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span><b>TrustLedger AI</b> · Moat &amp; roadmap</span><span>13 / 16</span></div>
+</section>
+
+<!-- ============================== 14. EDTECH BRIDGE ============================== -->
+<section class="slide" id="s14">
+  <div class="head" style="margin-bottom:16px;">
+    <p class="eyebrow">13 · Why an Edtech Sprint</p>
+    <h2 class="title">Money skills are life skills.</h2>
+  </div>
+  <div class="grid g3" style="gap:18px;">
+    <div class="edu-card">
+      <div class="ei">A</div>
+      <h3>Learning by doing</h3>
+      <p>Every risk colour comes with a plain reason — “No payment for over 30 days”. The recovery rating shows payment habits. Credit limits teach limits in numbers, not lectures. <b>The app is a daily money coach.</b></p>
+    </div>
+    <div class="edu-card">
+      <div class="ei">B</div>
+      <h3>Who is learning</h3>
+      <p><b>113.3M adults in Pakistan</b> have no bank account (Global Findex 2025). Many micro-entrepreneurs learn business finance on the job, with no training and no textbook. They need a tool that teaches while they work.</p>
+    </div>
+    <div class="edu-card">
+      <div class="ei">C</div>
+      <h3>The next step — roadmap</h3>
+      <p>“Money Minute”: 60-second lessons in English and Urdu on credit limits, separating shop and home cash, and saving for stock. A simple <b>Credit Health Score</b> that explains itself. <b>Not built yet — this is our plan.</b></p>
+    </div>
+  </div>
+  <div class="bigquote">
+    <div class="q">Not a classroom. <span>A daily habit.</span><br>TrustLedger AI is where financial literacy meets the shop counter.</div>
+    <div class="n">We do not pretend to be an LMS. Today TrustLedger AI is a financial-inclusion MVP. The lessons are how we make the edtech link real.</div>
+  </div>
+  <div class="foot"><span><b>TrustLedger AI</b> · Edtech bridge</span><span>14 / 16</span></div>
+</section>
+
+<!-- ============================== 15. SCORECARD ============================== -->
+<section class="slide" id="s15">
+  <div class="head" style="margin-bottom:14px;">
+    <p class="eyebrow">14 · Judging criteria</p>
+    <h2 class="title">How TrustLedger AI maps to the five criteria.</h2>
+  </div>
+  <table class="score-table">
+    <thead><tr><th>Criterion</th><th>Our evidence</th><th>See</th></tr></thead>
+    <tbody>
+      <tr><td>Innovation &amp; originality</td><td>Trilingual voice draft, explainable risk, tone-ordered reminders, zero-server privacy by design. Not another cloud khata.</td><td>Slides 4–6</td></tr>
+      <tr><td>Technical implementation</td><td>React + TypeScript → Capacitor 9 → CI-built debug APK. 63 unit tests; parser and rule boundaries tested.</td><td>Slides 6–8</td></tr>
+      <tr><td>Market potential &amp; scalability</td><td>2.7M retail shops in Pakistan; 27.1M addressable shops worldwide; zero server cost; one codebase for web and Android.</td><td>Slides 9–10</td></tr>
+      <tr><td>Business model &amp; revenue potential</td><td>Free / Pro / Business gating in the app; local purchasing-power pricing proposal; ~$203k to ~$2.34M ARR scenarios at Year 3.</td><td>Slides 11–12</td></tr>
+      <tr><td>Product demonstration &amp; pitch quality</td><td>Working web demo, real screenshots, honest status matrix, 16-slide deck with speaker notes, 2.5-minute video.</td><td>Demo</td></tr>
+    </tbody>
+  </table>
+  <div class="rulecheck">
+    <b>Also covered — the official submission rules:</b> real-world problem ✓ &nbsp;·&nbsp; functional MVP ✓ &nbsp;·&nbsp; clear business model ✓ &nbsp;·&nbsp; description + repo + demo video + pitch deck ✓ &nbsp;·&nbsp; third-party tools and libraries acknowledged in README and Devpost story ✓
+  </div>
+  <p class="footnote" style="margin-top:8px;">This table is an evidence map, not a self-score.</p>
+  <div class="foot"><span><b>TrustLedger AI</b> · Criteria scorecard</span><span>15 / 16</span></div>
+</section>
+
+<!-- ============================== 16. CLOSING ============================== -->
+<section class="slide dark" id="s16">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Thank you · Questions welcome</p>
+      <h1 style="font-size:60px; line-height:1.02; margin-bottom:16px;">Every small shop deserves a <span>clear khata.</span></h1>
+      <p class="lead" style="font-size:23px; margin-bottom:20px;">Speak it. See it. Remind it. Keep it.</p>
+      <div class="pills" style="margin-bottom:22px;">
+        <span>Code · github.com/laiba73/TrustLedger-AI</span>
+        <span>63 tests · CI green · APK artifact</span>
+        <span>No sign-up · No server · No analytics</span>
+      </div>
+      <p class="byline">Built with React, TypeScript, Capacitor 9 and GitHub Actions · <b>Laiba (solo)</b></p>
+    </div>
+    <div class="hero-phone">
+      <div class="phone h590"><img src="screenshots/10-voice-confirm.png" alt="Voice entry draft in TrustLedger AI"></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>TrustLedger AI</b> · Agora Edtech Sprint (HCM) 2026</span><span>16 / 16</span></div>
+</section>
+
+</main>
+<script>
+  // QA helper: open pitch-deck.html#s7 to show only slide 7 (used for screenshot checks).
+  (function () {
+    var m = /^#s(\d+)$/.exec(location.hash || '');
+    if (!m) return;
+    document.body.classList.add('qa');
+    var slides = document.querySelectorAll('.slide');
+    var idx = Math.max(1, Math.min(slides.length, parseInt(m[1], 10))) - 1;
+    if (slides[idx]) slides[idx].classList.add('on');
+  })();
+</script>
+</body>
+</html>
