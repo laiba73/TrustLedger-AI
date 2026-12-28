@@ -21,7 +21,7 @@ Udhaar (credit) ledger for small shopkeepers: voice or manual entry, rule-based 
 | Save + Share on Android | Partial | CSV/JSON/PDF are written to the app cache with `@capacitor/filesystem` and handed to the Android share sheet with `@capacitor/share`. Code compiles as part of the Android project; **not yet tested on a physical device**. |
 | Free / Pro / Business plan gating | Working (simulated) | Plans are switched locally with "Simulate Upgrade (Demo)". **No payment provider, no real billing.** |
 | English / Urdu UI | Partial | Translation dictionary and RTL layout exist; not proofread by a native Urdu speaker, and reminders/PDF/print labels stay in English. |
-| Android debug APK pipeline | Partial | Capacitor 9 Android project regenerated as `com.trustledger.app`; GitHub Actions workflow added to build `app-debug.apk`. See the repository's **Actions** tab for the latest run result. Not yet installed or exercised on a phone. |
+| Android debug APK build (CI) | Working | Capacitor 9 Android project regenerated as `com.trustledger.app`; the GitHub Actions workflow builds `app-debug.apk` and uploads the `trustledger-debug-apk` artifact (verified green on `main`). **The APK has not yet been installed or exercised on a phone** — see [Not yet verified](#not-yet-verified-be-aware). |
 | Real payments / subscriptions | Planned | Pro ($5/month) and Business ($10/month) are displayed prices only. |
 | Cloud backup & sync | Planned | Marked "Coming soon" in the app. JSON backup is a local download/share only — **there is no restore/import yet**. |
 | Multiple shops | Planned | Listed as "Coming soon" on the Business card. |
@@ -323,7 +323,7 @@ The draft is always shown for confirmation and can be edited before saving.
 | Lint | `npm run lint` | Passes with no errors or warnings. |
 | Production web build | `npm run build` | Passes (Vite emits the usual warning that the main chunk is over 500 kB because jsPDF is bundled). |
 | Capacitor sync | `npx cap sync android` | Copies `dist/` and updates native plugin registration. |
-| Android debug build | `./gradlew assembleDebug` | Runs in the GitHub Actions workflow on every push to `main`, pull request, or manual dispatch. See the **Actions** tab for the current status. |
+| Android debug build | `./gradlew assembleDebug` | Passes in the GitHub Actions workflow on `main` (Node 24, JDK 21, Android SDK platform 37.0, build-tools 36.0.0); uploads artifact `trustledger-debug-apk` containing `app-debug.apk` (~5 MB). The workflow runs on every push to `main`, pull request, and manual dispatch. |
 
 The unit tests live in `tests/` (`risk.test.ts`, `voice.test.ts`, `reminders.test.ts`, `exports.test.ts`) and exercise the pure functions directly: settled balances, 14/15-day and 30/31-day boundaries, 80% and 100% credit-limit boundaries, limit `0`, day anchors, rule priority, all voice examples and rejected inputs, tone ordering, PK phone normalisation, CSV escaping/BOM and HTML escaping/totals.
 
@@ -343,7 +343,7 @@ The Android project contains only the default Capacitor template tests — `Exam
 The goal is to test whether TrustLedger AI is faster and more reliable than a paper khata for its intended users before adding more features.
 
 1. **Technical verification (first)**
-   - Get the GitHub Actions APK build green and keep the notification/run link as evidence.
+   - The GitHub Actions APK build is green on `main`; keep a link to a passing run as evidence.
    - Install `app-debug.apk` on at least three Android phones (e.g. Android 11, 13 and 15+); test: first launch, microphone permission allow/deny, English and Urdu voice commands in a quiet room and in a noisy shop, manual entry, reminder → WhatsApp, CSV → Excel/Sheets (check BOM/encoding), PDF share, JSON backup share, rotate/kill and reopen (localStorage persistence), and airplane-mode behaviour (manual features work; speech shows an error).
    - Re-run `npm test`, `npm run typecheck`, `npm run lint`, `npm run build` on a clean clone.
 2. **Parser accuracy study**
